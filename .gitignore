@@ -1,0 +1,18 @@
+# Secretos: nunca van a Git
+.env
+.env.*
+!.env.example
+
+# Configuración personal de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Java · Node
+target/
+node_modules/
+dist/
+
+# Editor y sistema
+.idea/
+.DS_Store
+Thumbs.db
