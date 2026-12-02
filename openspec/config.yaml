@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  Language: Spanish
+  All artifacts must be written in Spanish.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  En los requisitos, escribe DEBE (MUST).
+  NexoShop es un monolito modular.
+  Lee CLAUDE.md y los documentos de docs/producto/ que se relacionen con el cambio.
+  Usa BigDecimal para el dinero, nunca double.
+  Si falta una regla del negocio, pregunta. No la inventes.
+
+rules:
+  proposal:
+    - "Cita los requisitos relacionados, por ejemplo: RF-05."
+    - "Indica qué queda fuera del cambio."
+  tasks:
+    - "Incluye tareas de prueba para los escenarios."
