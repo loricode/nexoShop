@@ -16,6 +16,12 @@ El catálogo DEBE (MUST) mostrar los productos cuyo nombre contiene el texto bus
 - **WHEN** alguien busca "camiseta azul"
 - **THEN** la ve en los resultados
 
+#### Scenario: Buscar sin distinguir mayúsculas
+
+- **GIVEN** que existe el producto "Camiseta Azul"
+- **WHEN** alguien busca "camiseta azul"
+- **THEN** la ve en los resultados
+
 #### Scenario: Ningún producto coincide
 
 - **GIVEN** que ningún producto contiene "xyz" en el nombre
