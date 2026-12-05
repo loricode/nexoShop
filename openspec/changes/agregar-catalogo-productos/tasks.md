@@ -26,4 +26,4 @@
 
 ## 6. Interfaz de búsqueda
 
-- [ ] 6.1 Crear la página de búsqueda que muestra cada producto como disponible o no disponible; verificar con una prueba del componente que una respuesta `[]` muestra "No encontramos productos" (escenario "Ningún producto coincide")
+- [x] 6.1 Crear la página de búsqueda que muestra cada producto como disponible o no disponible; verificar con una prueba del componente que una respuesta `[]` muestra "No encontramos productos" (escenario "Ningún producto coincide")
