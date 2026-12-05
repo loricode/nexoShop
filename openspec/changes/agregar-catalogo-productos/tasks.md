@@ -20,9 +20,9 @@
 
 ## 5. Endpoint público
 
-- [ ] 5.1 Crear `GET /api/catalogo/productos?nombre=` (D2); verificar con una prueba web que "xyz" responde `200` con `[]` (escenario "Ningún producto coincide")
-- [ ] 5.2 Verificar con una prueba web que la respuesta trae `id`, `nombre` y `disponible`, y que **no** trae `existencias` (D3)
-- [ ] 5.3 Permitir la consulta sin iniciar sesión (RF-18); verificar con una prueba web el escenario "Búsqueda sin sesión"
+- [x] 5.1 Crear `GET /api/catalogo/productos?nombre=` (D2); verificar con una prueba web que "xyz" responde `200` con `[]` (escenario "Ningún producto coincide")
+- [x] 5.2 Verificar con una prueba web que la respuesta trae `id`, `nombre` y `disponible`, y que **no** trae `existencias` (D3)
+- [x] 5.3 Permitir la consulta sin iniciar sesión (RF-18); verificar con una prueba web el escenario "Búsqueda sin sesión"
 
 ## 6. Interfaz de búsqueda
 
