@@ -16,7 +16,7 @@
 
 ## 4. Disponibilidad
 
-- [ ] 4.1 Calcular `disponible = existencias >= 1` en el servicio (D3); verificar con pruebas unitarias los escenarios "Producto disponible" y "Producto agotado"
+- [x] 4.1 Calcular `disponible = existencias >= 1` en el servicio (D3); verificar con pruebas unitarias los escenarios "Producto disponible" y "Producto agotado"
 
 ## 5. Endpoint público
 
