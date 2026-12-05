@@ -27,6 +27,12 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 - Diagramas en `docs/arquitectura/` (C4 y flujos en Mermaid): usar los nombres reales de módulos y métodos;
   revisar con `node scripts/revisar-diagramas.mjs` después de `ModularidadTest`
 
+## Decisiones de arquitectura
+- Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)
+- Antes de proponer un cambio de arquitectura, lee la ADR que corresponde
+- No contradigas una ADR aceptada: propone una ADR nueva que la reemplace, y pregunta
+- Si un diseño archivado de OpenSpec contradice una ADR, manda la ADR
+
 ## Reglas
 - Nunca editar una migración de Flyway ya aplicada: crear una nueva
 - Nunca guardar contraseñas ni claves en el repositorio: usar `.env`
