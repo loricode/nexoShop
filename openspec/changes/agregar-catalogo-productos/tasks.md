@@ -7,7 +7,7 @@
 
 ## 2. Tabla de productos
 
-- [ ] 2.1 Crear la migración `V1__crear_producto.sql` con la extensión `unaccent` y la tabla `producto (id, nombre, existencias)` (D4, D5); verificar con una prueba que Flyway la aplica en una base vacía y que `existencias = -1` se rechaza
+- [x] 2.1 Crear la migración `V1__crear_producto.sql` con la extensión `unaccent` y la tabla `producto (id, nombre, existencias)` (D4, D5); verificar con una prueba que Flyway la aplica en una base vacía y que `existencias = -1` se rechaza
 
 ## 3. Búsqueda por nombre
 
