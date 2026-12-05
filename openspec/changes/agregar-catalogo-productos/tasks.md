@@ -2,8 +2,8 @@
 
 ## 1. Preparación
 
-- [ ] 1.1 Crear el proyecto Spring Boot en `backend/` (Java 21, Web, Data JPA, Flyway, PostgreSQL) con el paquete `catalogo` (D1); verificar que `./mvnw test` termina con BUILD SUCCESS
-- [ ] 1.2 Configurar las pruebas con PostgreSQL real (Testcontainers), no H2, porque `ILIKE` y `unaccent` son de PostgreSQL; verificar que una prueba con `SELECT 1` pasa
+- [x] 1.1 Crear el proyecto Spring Boot en `backend/` (Java 21, Web, Data JPA, Flyway, PostgreSQL) con el paquete `catalogo` (D1); verificar que `./mvnw test` termina con BUILD SUCCESS
+- [x] 1.2 Configurar las pruebas con PostgreSQL real (Testcontainers), no H2, porque `ILIKE` y `unaccent` son de PostgreSQL; verificar que una prueba con `SELECT 1` pasa
 
 ## 2. Tabla de productos
 
