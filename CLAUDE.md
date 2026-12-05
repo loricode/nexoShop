@@ -1,6 +1,6 @@
 # NexoShop
 
-Tienda virtual empresarial · monolito modular (catálogo, inventario, pedidos, pagos).
+Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos; pagos todavía no existe).
 
 ## Stack
 - Backend: Java 21 + Spring Boot, en `backend/`
@@ -24,6 +24,8 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario, pedidos, 
 - El paquete raíz del módulo es su puerta (API pública); `internal/` es privado
 - Un módulo usa solo la puerta de otro, nunca su `internal/`, y no hay ciclos
 - Verificar: `./mvnw test -Dtest=ModularidadTest` (desde `backend/`)
+- Diagramas en `docs/arquitectura/` (C4 y flujos en Mermaid): usar los nombres reales de módulos y métodos;
+  revisar con `node scripts/revisar-diagramas.mjs` después de `ModularidadTest`
 
 ## Reglas
 - Nunca editar una migración de Flyway ya aplicada: crear una nueva
