@@ -20,35 +20,35 @@ class ProductoRepositorioTest {
     // Escenario "Encontrar un producto por su nombre"
     @Test
     void encontrarUnProductoPorSuNombre() {
-        repositorio.save(new Producto("camiseta azul", 3));
+        repositorio.save(new Producto("camiseta azul"));
         assertThat(repositorio.buscarPorNombre("camiseta azul")).extracting(Producto::getNombre).containsExactly("camiseta azul");
     }
 
     // Escenario "Buscar sin distinguir mayúsculas"
     @Test
     void buscarSinDistinguirMayusculas() {
-        repositorio.save(new Producto("Camiseta Azul", 3));
+        repositorio.save(new Producto("Camiseta Azul"));
         assertThat(repositorio.buscarPorNombre("camiseta azul")).extracting(Producto::getNombre).containsExactly("Camiseta Azul");
     }
 
     // Escenario "Buscar sin tildes"
     @Test
     void buscarSinTildes() {
-        repositorio.save(new Producto("Café de Nariño", 5));
+        repositorio.save(new Producto("Café de Nariño"));
         assertThat(repositorio.buscarPorNombre("cafe")).extracting(Producto::getNombre).containsExactly("Café de Nariño");
     }
 
     // Escenario "Ningún producto coincide" (la parte del repositorio: lista vacía)
     @Test
     void ningunProductoCoincide() {
-        repositorio.save(new Producto("Camiseta Azul", 3));
+        repositorio.save(new Producto("Camiseta Azul"));
         assertThat(repositorio.buscarPorNombre("xyz")).isEmpty();
     }
 
     // Tarea 3.2: el texto va como parámetro
     @Test
     void elTextoVaComoParametro() {
-        repositorio.save(new Producto("Camiseta Azul", 3));
+        repositorio.save(new Producto("Camiseta Azul"));
         assertThat(repositorio.buscarPorNombre("' OR 1=1 --")).isEmpty();
     }
 }

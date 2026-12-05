@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+// El catálogo es dueño de qué se vende. Cuántas unidades hay es del inventario.
 @Entity
 public class Producto {
 
@@ -16,18 +17,13 @@ public class Producto {
     @Column(nullable = false, length = 200)
     private String nombre;
 
-    @Column(nullable = false)
-    private int existencias;
-
     protected Producto() {
     }
 
-    public Producto(String nombre, int existencias) {
+    public Producto(String nombre) {
         this.nombre = nombre;
-        this.existencias = existencias;
     }
 
     public Long getId() { return id; }
     public String getNombre() { return nombre; }
-    public int getExistencias() { return existencias; }
 }

@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
 // Tareas 5.1 a 5.3 (D2, D3, RF-18): el endpoint público
@@ -28,10 +29,15 @@ class CatalogoControladorTest {
     @Autowired
     ProductoRepositorio repositorio;
 
+    @Autowired
+    JdbcTemplate jdbc;
+
     @BeforeEach
     void datos() {
+        jdbc.update("DELETE FROM existencia");
         repositorio.deleteAll();
-        repositorio.save(new Producto("Camiseta Azul", 3));
+        Producto camiseta = repositorio.save(new Producto("Camiseta Azul"));
+        jdbc.update("INSERT INTO existencia (producto_id, unidades) VALUES (?, 3)", camiseta.getId());
     }
 
     // Tarea 5.1 · escenario "Ningún producto coincide": 200 con []

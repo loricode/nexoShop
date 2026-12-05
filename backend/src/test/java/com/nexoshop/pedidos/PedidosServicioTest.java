@@ -4,23 +4,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.nexoshop.catalogo.CatalogoServicio;
+import com.nexoshop.inventario.Inventario;
 import org.junit.jupiter.api.Test;
 
 class PedidosServicioTest {
 
-    CatalogoServicio catalogo = mock(CatalogoServicio.class);
-    PedidosServicio servicio = new PedidosServicio(catalogo);
+    Inventario inventario = mock(Inventario.class);
+    PedidosServicio servicio = new PedidosServicio(inventario);
 
     @Test
     void alcanzanLasUnidades() {
-        when(catalogo.hayUnidades(1L, 2)).thenReturn(true);
+        when(inventario.hayUnidades(1L, 2)).thenReturn(true);
         assertThat(servicio.alcanzanLasUnidades(1L, 2)).isTrue();
     }
 
     @Test
-    void noAlcanzanLasUnidades() {
-        when(catalogo.hayUnidades(1L, 2)).thenReturn(false);
-        assertThat(servicio.alcanzanLasUnidades(1L, 2)).isFalse();
+    void confirmarApartaPorLaPuertaDelInventario() {
+        when(inventario.apartar(1L, 2)).thenReturn(true);
+        assertThat(servicio.confirmar(1L, 2)).isTrue();
     }
 }
