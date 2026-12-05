@@ -19,6 +19,12 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario, pedidos, 
 - Toda funcionalidad nueva lleva sus pruebas
 - Cambios pequeños: una rama y un commit por cambio
 
+## Módulos
+- Cada paquete directo de `com.nexoshop` es un módulo: `catalogo`, `pedidos`…
+- El paquete raíz del módulo es su puerta (API pública); `internal/` es privado
+- Un módulo usa solo la puerta de otro, nunca su `internal/`, y no hay ciclos
+- Verificar: `./mvnw test -Dtest=ModularidadTest` (desde `backend/`)
+
 ## Reglas
 - Nunca editar una migración de Flyway ya aplicada: crear una nueva
 - Nunca guardar contraseñas ni claves en el repositorio: usar `.env`
