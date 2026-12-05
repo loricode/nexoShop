@@ -11,8 +11,8 @@
 
 ## 3. Búsqueda por nombre
 
-- [ ] 3.1 Buscar con `unaccent(nombre) ILIKE`, con el texto como parámetro (D5); verificar con pruebas del repositorio los escenarios "Encontrar un producto por su nombre", "Buscar sin distinguir mayúsculas" y "Buscar sin tildes"
-- [ ] 3.2 Verificar con una prueba del repositorio que buscar `' OR 1=1 --` devuelve una lista vacía, no todos los productos ni un error (el texto va como parámetro, D5)
+- [x] 3.1 Buscar con `unaccent(nombre) ILIKE`, con el texto como parámetro (D5); verificar con pruebas del repositorio los escenarios "Encontrar un producto por su nombre", "Buscar sin distinguir mayúsculas" y "Buscar sin tildes"
+- [x] 3.2 Verificar con una prueba del repositorio que buscar `' OR 1=1 --` devuelve una lista vacía, no todos los productos ni un error (el texto va como parámetro, D5)
 
 ## 4. Disponibilidad
 
