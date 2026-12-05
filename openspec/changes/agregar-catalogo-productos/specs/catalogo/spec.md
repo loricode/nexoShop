@@ -22,6 +22,12 @@ El catálogo DEBE (MUST) mostrar los productos cuyo nombre contiene el texto bus
 - **WHEN** alguien busca "camiseta azul"
 - **THEN** la ve en los resultados
 
+#### Scenario: Buscar sin tildes
+
+- **GIVEN** que existe el producto "Café de Nariño"
+- **WHEN** alguien busca "cafe"
+- **THEN** lo ve en los resultados
+
 #### Scenario: Ningún producto coincide
 
 - **GIVEN** que ningún producto contiene "xyz" en el nombre

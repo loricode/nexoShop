@@ -46,14 +46,19 @@ y cualquiera podría leer las existencias en la respuesta.
 **Alternativa:** una tabla de inventario separada desde ahora. **Descartada por ahora:** la necesitaremos con las unidades apartadas (HU-06);
 ese cambio revisará D3 y D4.
 
-### D5 · Buscar sin distinguir mayúsculas: `ILIKE`
+### D5 · Buscar sin distinguir mayúsculas ni tildes: `unaccent` + `ILIKE`
 
-`WHERE nombre ILIKE '%' || :texto || '%'`, con el texto como parámetro (nunca concatenado en la consulta).
-La dueña decidió que las mayúsculas no importen (P11, caso ficticio). Por eso la especificación tiene un escenario nuevo:
-"Buscar sin distinguir mayúsculas".
+`WHERE unaccent(nombre) ILIKE '%' || unaccent(:texto) || '%'`, con el texto como parámetro (nunca concatenado en la consulta).
+La dueña decidió que las mayúsculas no importen (P11) y, después, tampoco las tildes (P12): los dos son parte del caso ficticio.
+Por eso la especificación tiene los escenarios "Buscar sin distinguir mayúsculas" y "Buscar sin tildes".
+La extensión `unaccent` de PostgreSQL se habilita en la misma migración que crea la tabla (D4).
 **Alternativa:** `LIKE`. **Descartada:** buscar "camiseta azul" no encuentra "Camiseta Azul" (prueba: `probar-busqueda.mjs`).
+**Alternativa:** solo `ILIKE`. **Descartada:** buscar "cafe" no encuentra "Café de Nariño".
+**Alternativa:** guardar una columna con el nombre sin tildes. **Descartada por ahora:** hay que mantenerla en cada cambio de nombre;
+se revisa si RNF-01 pide un índice.
 
 ## Risks / Trade-offs
 
 - [Muchos productos] La búsqueda con `%texto%` no aprovecha los índices normales → medir con RNF-01; si no cumple, evaluar un índice trigram.
 - [Unidades apartadas] Con HU-06, "disponible" dejará de ser `existencias >= 1` → ese cambio revisa D3 y D4.
+- [Permisos] `CREATE EXTENSION unaccent` necesita permisos en la base → la migración falla al aplicarse si no los hay: se comprueba en la tarea de la migración.
