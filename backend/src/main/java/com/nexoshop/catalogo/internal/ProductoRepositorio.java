@@ -1,11 +1,10 @@
-package com.nexoshop.catalogo;
-
+package com.nexoshop.catalogo.internal;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-interface ProductoRepositorio extends JpaRepository<Producto, Long> {
+public interface ProductoRepositorio extends JpaRepository<Producto, Long> {
 
     // D5: sin distinguir mayúsculas ni tildes. El texto va como parámetro, nunca pegado en la consulta.
     @Query(value = """

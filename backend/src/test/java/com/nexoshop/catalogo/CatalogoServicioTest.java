@@ -1,7 +1,8 @@
 package com.nexoshop.catalogo;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import com.nexoshop.catalogo.internal.Producto;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
 
 // Tarea 4.1 (D3): disponible = existencias >= 1

@@ -1,4 +1,4 @@
-package com.nexoshop.catalogo;
+package com.nexoshop.catalogo.internal;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

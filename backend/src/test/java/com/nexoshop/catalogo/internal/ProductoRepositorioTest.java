@@ -1,7 +1,6 @@
-package com.nexoshop.catalogo;
+package com.nexoshop.catalogo.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
-
 import com.nexoshop.TestcontainersConfiguration;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

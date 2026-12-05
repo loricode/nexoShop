@@ -1,10 +1,12 @@
 package com.nexoshop.catalogo;
 
+import com.nexoshop.catalogo.internal.Producto;
+import com.nexoshop.catalogo.internal.ProductoRepositorio;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import com.nexoshop.TestcontainersConfiguration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

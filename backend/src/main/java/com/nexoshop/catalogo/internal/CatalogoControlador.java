@@ -1,5 +1,7 @@
-package com.nexoshop.catalogo;
+package com.nexoshop.catalogo.internal;
 
+import com.nexoshop.catalogo.CatalogoServicio;
+import com.nexoshop.catalogo.ProductoEncontrado;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

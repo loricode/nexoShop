@@ -1,5 +1,7 @@
 package com.nexoshop.catalogo;
 
+import com.nexoshop.catalogo.internal.Producto;
+import com.nexoshop.catalogo.internal.ProductoRepositorio;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
