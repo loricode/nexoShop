@@ -1,7 +1,8 @@
 # Modelo de datos de NexoShop · entidad-relación 0.1
 
 > **Estado:** propuesta 0.1 (lección 29). Sale de los requisitos (`docs/producto/requisitos.md`) y respeta las ADR 0001 y
-> 0002. Las tablas `producto` y `existencia` ya existen (migraciones V1 y V2); las demás se crean en las próximas lecciones.
+> 0002. Tablas creadas: `producto` y `existencia` (V1, V2); `usuario`, `pedido`, `linea_pedido`, `correccion_existencia`
+> y `producto.precio` (V3 a V6, lección 30). `CATEGORIA` espera P9; `precio` es opcional hasta P8.
 
 ```mermaid
 erDiagram

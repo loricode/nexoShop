@@ -36,6 +36,9 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 
 ## Reglas
 - Nunca editar una migración de Flyway ya aplicada: crear una nueva
+- Tablas nuevas: seguir `docs/arquitectura/modelo-datos.md`; dinero en `NUMERIC(12,2)` (nunca `FLOAT`); las reglas del
+  negocio también como restricción (`NOT NULL`, `CHECK`, llaves foráneas sin `ON DELETE CASCADE`); probar la migración
+  contra la base de desarrollo con datos, no solo en las pruebas
 - Nunca guardar contraseñas ni claves en el repositorio: usar `.env`
 - Antes de dar un cambio por terminado, ejecutar las pruebas
 
