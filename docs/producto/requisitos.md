@@ -103,7 +103,7 @@ debe completarse **exactamente 1**, las otras 19 deben rechazarse y deben quedar
 
 ## Preguntas abiertas
 
-Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**: agrégalas también al PRD.
+Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**: agrégalas también al PRD. P8 a P10 salen del modelo de datos (`docs/arquitectura/modelo-datos.md`).
 
 | ID | Pregunta | Requisito | Responsable |
 |---|---|---|---|
@@ -114,6 +114,9 @@ Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**:
 | P5 | ¿Qué pasa con el pedido y las unidades si el pago se rechaza? | RF-08 | Dueña (por confirmar) |
 | P6 | ¿En qué horario debe funcionar NexoShop y cuánto tiempo puede estar fuera de servicio? | RNF-03 | Dueña (por confirmar) |
 | P7 | ¿Cuántos datos se podrían perder y en cuánto tiempo se deben recuperar? | RNF-06 | Dueña (por confirmar) |
+| P8 | ¿Quién fija los precios, cuándo cambian y si incluyen impuestos? | HU-04 · modelo de datos | Dueña (por confirmar) |
+| P9 | ¿Cómo agrupan los productos (categorías, marcas)? ¿Se navega por grupo? | RF-01 · modelo de datos | Dueña (por confirmar) |
+| P10 | ¿Cuándo un pedido de WhatsApp está "completado"? | RF-15 | Vendedora (por confirmar) |
 
 ## Historial
 
