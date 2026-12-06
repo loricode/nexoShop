@@ -5,11 +5,12 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 ## Stack
 - Backend: Java 21 + Spring Boot, en `backend/`
 - Frontend: React + TypeScript + Vite, en `frontend/`
-- Base de datos: PostgreSQL, migraciones con Flyway
+- Base de datos: PostgreSQL 17, migraciones con Flyway
 - Contenedores: Docker Compose (`compose.yaml`)
 
 ## Comandos
 - Verificar el entorno: `.\scripts\verificar-entorno.ps1`
+- Base de datos de desarrollo: `docker compose up -d --wait` (claves en `.env`, ver `.env.example`)
 - Pruebas del backend: `./mvnw test` (desde `backend/`)
 - Frontend: `npm run dev` y `npm test` (desde `frontend/`)
 

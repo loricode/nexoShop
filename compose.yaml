@@ -1,0 +1,38 @@
+# Base de datos de desarrollo de NexoShop.
+# Misma versión mayor que las pruebas (Testcontainers usa postgres:17).
+name: nexoshop
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+      NEXOSHOP_DB_PASSWORD: ${NEXOSHOP_DB_PASSWORD:?Falta NEXOSHOP_DB_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:5432:5432"   # solo este computador
+    volumes:
+      - datos:/var/lib/postgresql/data   # los datos sobreviven al contenedor
+      - ./db/init:/docker-entrypoint-initdb.d:ro   # solo la primera vez
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexoshop -d nexoshop"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Cliente gráfico, opcional: docker compose --profile herramientas up -d
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    profiles: [herramientas]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}   # para entrar a pgAdmin
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - ./db/pgadmin/servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos:

@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "NexoShop (desarrollo)",
+      "Group": "Servers",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "nexoshop",
+      "Username": "nexoshop",
+      "SSLMode": "prefer"
+    }
+  }
+}
