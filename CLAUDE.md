@@ -28,6 +28,13 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 - Diagramas en `docs/arquitectura/` (C4 y flujos en Mermaid): usar los nombres reales de módulos y métodos;
   revisar con `node scripts/revisar-diagramas.mjs` después de `ModularidadTest`
 
+## API REST
+- Por capas dentro de cada módulo: controlador (HTTP, en `internal/`) → servicio (`@Transactional`, convierte a DTO) →
+  repositorio. El controlador no usa repositorios
+- Nunca devolver ni recibir entidades JPA: DTO como `record` (`ProductoSolicitud` sin id, `ProductoRespuesta`)
+- Listas por páginas (`Pagina<T>`, 20 por defecto, máximo 100); `POST` → 201 + `Location`; `DELETE` → 204;
+  lo que no existe → 404. No cambiar la forma de un endpoint que ya se usa (la búsqueda `?nombre=` del frontend)
+
 ## Decisiones de arquitectura
 - Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)
 - Antes de proponer un cambio de arquitectura, lee la ADR que corresponde

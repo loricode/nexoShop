@@ -19,7 +19,7 @@ class CatalogoControlador {
         this.servicio = servicio;
     }
 
-    @GetMapping
+    @GetMapping(params = "nombre")
     List<ProductoEncontrado> buscar(@RequestParam String nombre) {
         return servicio.buscar(nombre);
     }

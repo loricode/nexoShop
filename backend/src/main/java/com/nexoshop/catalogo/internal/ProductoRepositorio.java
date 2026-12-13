@@ -1,5 +1,8 @@
 package com.nexoshop.catalogo.internal;
+
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -13,4 +16,7 @@ public interface ProductoRepositorio extends JpaRepository<Producto, Long> {
             ORDER BY nombre
             """, nativeQuery = true)
     List<Producto> buscarPorNombre(@Param("texto") String texto);
+
+    // RF-19: los productos de una categoría, por páginas. Spring Data escribe la consulta por el nombre.
+    Page<Producto> findByCategoriaId(Long categoriaId, Pageable pagina);
 }

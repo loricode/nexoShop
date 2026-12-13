@@ -33,6 +33,7 @@ Los criterios tienen los ejemplos; los requisitos reúnen las reglas.
 | RF-16 | Permitir iniciar sesión | HU-10: CA-1, CA-2 |
 | RF-17 | Permitir a cada persona solo las acciones de su rol y avisar cuando no tenga permiso | HU-10: CA-1, CA-2 |
 | RF-18 | Permitir consultar el catálogo sin iniciar sesión | HU-10: CA-3 |
+| RF-19 | Agrupar los productos en categorías (cada producto en una como máximo) y listar los productos de una categoría | P9 (respuesta del 2026-12-12) |
 
 RF-04 revisa el carrito en ese momento. RF-07 revisa otra vez las existencias **al confirmar**, porque pueden haber cambiado.
 
@@ -115,7 +116,7 @@ Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**:
 | P6 | ¿En qué horario debe funcionar NexoShop y cuánto tiempo puede estar fuera de servicio? | RNF-03 | Dueña (por confirmar) |
 | P7 | ¿Cuántos datos se podrían perder y en cuánto tiempo se deben recuperar? | RNF-06 | Dueña (por confirmar) |
 | P8 | ¿Quién fija los precios, cuándo cambian y si incluyen impuestos? | HU-04 · modelo de datos | Dueña (por confirmar) |
-| P9 | ¿Cómo agrupan los productos (categorías, marcas)? ¿Se navega por grupo? | RF-01 · modelo de datos | Dueña (por confirmar) |
+| P9 | ¿Cómo agrupan los productos (categorías, marcas)? ¿Se navega por grupo? | RF-19 · modelo de datos | **Respondida** (dueña, 2026-12-12): por categoría (Café, Panela, Ropa…), cada producto en una sola, sin marcas ni subcategorías; en la tienda se quiere ver los productos de una categoría |
 | P10 | ¿Cuándo un pedido de WhatsApp está "completado"? | RF-15 | Vendedora (por confirmar) |
 
 ## Historial
@@ -123,3 +124,4 @@ Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**:
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 2026-11-30 | Primera propuesta para revisar |
+| 0.2 | 2026-12-12 | P9 respondida: RF-19 (categorías) |

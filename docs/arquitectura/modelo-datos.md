@@ -2,12 +2,12 @@
 
 > **Estado:** propuesta 0.1 (lección 29). Sale de los requisitos (`docs/producto/requisitos.md`) y respeta las ADR 0001 y
 > 0002. Tablas creadas: `producto` y `existencia` (V1, V2); `usuario`, `pedido`, `linea_pedido`, `correccion_existencia`
-> y `producto.precio` (V3 a V6, lección 30). `CATEGORIA` espera P9; `precio` es opcional hasta P8.
+> y `producto.precio` (V3 a V6, lección 30). `categoria` y `producto.categoria_id` (V7, lección 32, P9 respondida); `precio` es opcional hasta P8.
 
 ```mermaid
 erDiagram
   PRODUCTO ||--|| EXISTENCIA : "tiene"
-  CATEGORIA |o--o{ PRODUCTO : "agrupa (P9)"
+  CATEGORIA |o--o{ PRODUCTO : "agrupa (RF-19)"
   PEDIDO ||--|{ LINEA_PEDIDO : "contiene"
   PRODUCTO ||--o{ LINEA_PEDIDO : "aparece en"
   USUARIO |o--o{ PEDIDO : "registra"
@@ -17,7 +17,7 @@ erDiagram
     bigint id PK
     varchar nombre "RF-01"
     numeric precio "SUPUESTO, P8"
-    bigint categoria_id FK "P9"
+    bigint categoria_id FK "RF-19"
   }
   EXISTENCIA {
     bigint producto_id PK, FK
@@ -68,7 +68,7 @@ erDiagram
 | `LINEA_PEDIDO` | Un pedido tiene varios productos y un producto está en varios pedidos (N:M) | pedidos |
 | `USUARIO` | RF-16, RF-17, RNF-02 | (módulo 8, seguridad) |
 | `CORRECCION_EXISTENCIA` | RF-13, RF-14 | inventario |
-| `CATEGORIA` | **Ningún requisito todavía** · P9 | catalogo |
+| `CATEGORIA` | RF-19 (P9 respondida) | catalogo |
 
 ## Relaciones
 
@@ -79,7 +79,7 @@ erDiagram
 | Producto · corrección | 1 a N | Cada conteo que no coincide deja una corrección (RF-14) |
 | Usuario · corrección | 1 a N | RF-14 pide guardar quién la hizo |
 | Usuario · pedido | 0 o 1 a N | Un pedido de WhatsApp o del mostrador lo registra una persona del equipo; uno en línea, el cliente |
-| Categoría · producto | 0 o 1 a N | Propuesta: falta P9 |
+| Categoría · producto | 0 o 1 a N | RF-19: cada producto en una categoría como máximo; los productos que ya existían no tienen |
 
 ## Decisiones
 
@@ -106,5 +106,5 @@ erDiagram
 | ID | Pregunta | Afecta | Responsable |
 |---|---|---|---|
 | P8 | ¿Quién fija los precios, cuándo cambian y si incluyen impuestos? Ningún requisito habla de precio | `PRODUCTO.precio`, HU-04 | Dueña (por confirmar) |
-| P9 | ¿Cómo agrupan los productos (categorías, marcas)? ¿Se busca o se navega por grupo? | `CATEGORIA` | Dueña (por confirmar) |
+| P9 | ¿Cómo agrupan los productos (categorías, marcas)? ¿Se busca o se navega por grupo? | `CATEGORIA` | **Respondida** (2026-12-12): ver RF-19 |
 | P10 | ¿Cuándo un pedido de WhatsApp está "completado" (pagado, entregado)? RF-15 lo cuenta, pero ningún estado lo define | `PEDIDO.estado`, RF-15 | Vendedora (por confirmar) |
