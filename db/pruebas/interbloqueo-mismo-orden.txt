@@ -1,0 +1,14 @@
+# La corrección: siempre en el mismo orden (por producto_id). B espera, pero no hay interbloqueo. Esperado: 3 y 3.
+C< db/pruebas/preparar.sql
+C  UPDATE existencia SET unidades = 5 WHERE producto_id = 101;
+A  BEGIN;
+A  UPDATE existencia SET unidades = unidades - 1 WHERE producto_id = 101 AND unidades >= 1;
+B  BEGIN;
+B& UPDATE existencia SET unidades = unidades - 1 WHERE producto_id = 101 AND unidades >= 1;
+pausa 1500
+A  UPDATE existencia SET unidades = unidades - 1 WHERE producto_id = 102 AND unidades >= 1;
+A  COMMIT;
+pausa 600
+B  UPDATE existencia SET unidades = unidades - 1 WHERE producto_id = 102 AND unidades >= 1;
+B  COMMIT;
+C  SELECT producto_id, unidades FROM existencia WHERE producto_id IN (101, 102) ORDER BY 1;

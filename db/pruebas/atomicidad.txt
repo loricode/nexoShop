@@ -1,0 +1,15 @@
+# Confirmar un pedido son tres escrituras: el pedido, su línea y apartar las unidades. Pedimos 2 camisetas y queda 1.
+# Esperado: sin transacción queda un pedido con 2 camisetas y la unidad sin apartar; con BEGIN … ROLLBACK, nada.
+C< db/pruebas/preparar.sql
+A  INSERT INTO pedido (canal) VALUES ('web') RETURNING id;
+A  INSERT INTO linea_pedido VALUES (currval('pedido_id_seq'), 101, 2, 45000.00);
+A  UPDATE existencia SET unidades = unidades - 2 WHERE producto_id = 101;
+A  SELECT p.id, p.estado, l.cantidad, e.unidades FROM pedido p JOIN linea_pedido l ON l.pedido_id = p.id JOIN existencia e USING (producto_id) WHERE producto_id = 101;
+C< db/pruebas/preparar.sql
+B  BEGIN;
+B  INSERT INTO pedido (canal) VALUES ('web') RETURNING id;
+B  INSERT INTO linea_pedido VALUES (currval('pedido_id_seq'), 101, 2, 45000.00);
+B  UPDATE existencia SET unidades = unidades - 2 WHERE producto_id = 101;
+B  SELECT count(*) FROM pedido;
+B  ROLLBACK;
+B  SELECT count(*) AS pedidos_con_camiseta FROM linea_pedido WHERE producto_id = 101;

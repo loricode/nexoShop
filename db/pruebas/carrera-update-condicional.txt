@@ -1,0 +1,15 @@
+# El UPDATE condicional de Inventario.apartar (lección 25): revisa y descuenta en un paso. Esperado: B "UPDATE 0", vendidas 1.
+C< db/pruebas/preparar.sql
+A  BEGIN;
+A  UPDATE existencia SET unidades = unidades - 1 WHERE producto_id = 101 AND unidades >= 1;
+B  BEGIN;
+B& UPDATE existencia SET unidades = unidades - 1 WHERE producto_id = 101 AND unidades >= 1;
+pausa 1500
+# Una tercera sesión ve a B esperando el candado de A
+C  SELECT pid, wait_event_type, wait_event, left(query, 40) AS query FROM pg_stat_activity WHERE wait_event_type = 'Lock';
+pausa 1500
+A  WITH p AS (INSERT INTO pedido (canal) VALUES ('web') RETURNING id) INSERT INTO linea_pedido SELECT id, 101, 1, 45000 FROM p;
+A  COMMIT;
+pausa 800
+B  ROLLBACK;
+C  SELECT (SELECT count(*) FROM linea_pedido WHERE producto_id = 101) AS vendidas, unidades FROM existencia WHERE producto_id = 101;

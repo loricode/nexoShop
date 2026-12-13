@@ -1,0 +1,16 @@
+# RF-12 corregido: cancelar solo si no estaba cancelado (UPDATE condicional) y liberar solo si cambió una fila,
+# en la misma transacción. Esperado: B "UPDATE 0" → "El pedido ya está cancelado"; cancelado, 3 unidades.
+C< db/pruebas/preparar.sql
+C  INSERT INTO pedido (id, canal) VALUES (501, 'whatsapp');
+C  INSERT INTO linea_pedido VALUES (501, 101, 2, 45000.00);
+A  BEGIN;
+A  UPDATE pedido SET estado = 'cancelado', motivo_cancelacion = 'respuesta tardía' WHERE id = 501 AND estado <> 'cancelado' RETURNING id;
+B  BEGIN;
+B& UPDATE pedido SET estado = 'cancelado', motivo_cancelacion = 'respuesta tardía' WHERE id = 501 AND estado <> 'cancelado' RETURNING id;
+pausa 2500
+A  UPDATE existencia e SET unidades = e.unidades + l.cantidad FROM linea_pedido l WHERE l.pedido_id = 501 AND e.producto_id = l.producto_id;
+A  COMMIT;
+pausa 600
+# B cambió 0 filas: no libera
+B  ROLLBACK;
+C  SELECT p.estado, e.unidades FROM pedido p, existencia e WHERE p.id = 501 AND e.producto_id = 101;

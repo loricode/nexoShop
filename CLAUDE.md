@@ -39,7 +39,12 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 - Tablas nuevas: seguir `docs/arquitectura/modelo-datos.md`; dinero en `NUMERIC(12,2)` (nunca `FLOAT`); las reglas del
   negocio también como restricción (`NOT NULL`, `CHECK`, llaves foráneas sin `ON DELETE CASCADE`); probar la migración
   contra la base de desarrollo con datos, no solo en las pruebas
+- Concurrencia (`docs/base-de-datos.md`): una operación del negocio, una transacción; nunca leer, comparar y guardar:
+  revisar y cambiar en un solo `UPDATE` condicional y mirar las filas cambiadas, o leer con `SELECT … FOR UPDATE`;
+  no subir el nivel de aislamiento para arreglar una carrera; varios productos, en orden de `producto_id`;
+  probar con `node scripts/dos-sesiones.mjs db/pruebas/<guion>.txt`
 - Nunca guardar contraseñas ni claves en el repositorio: usar `.env`
 - Antes de dar un cambio por terminado, ejecutar las pruebas
 
 Documentación del entorno: @docs/entorno.md
+Base de datos (migraciones, reglas y concurrencia): docs/base-de-datos.md

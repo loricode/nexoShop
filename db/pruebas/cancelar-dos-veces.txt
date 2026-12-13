@@ -1,0 +1,16 @@
+# RF-12 · HU-07: 2 unidades apartadas y 1 disponible. Dos cancelaciones a la vez (doble clic, dos personas).
+# Leer el estado y después cambiarlo: las dos liberan. Esperado: cancelado, 5 unidades (debían ser 3).
+C< db/pruebas/preparar.sql
+C  INSERT INTO pedido (id, canal) VALUES (501, 'whatsapp');
+C  INSERT INTO linea_pedido VALUES (501, 101, 2, 45000.00);
+A  BEGIN;
+A  SELECT estado FROM pedido WHERE id = 501;
+B  BEGIN;
+B  SELECT estado FROM pedido WHERE id = 501;
+A  UPDATE pedido SET estado = 'cancelado', motivo_cancelacion = 'respuesta tardía' WHERE id = 501;
+A  UPDATE existencia e SET unidades = e.unidades + l.cantidad FROM linea_pedido l WHERE l.pedido_id = 501 AND e.producto_id = l.producto_id;
+A  COMMIT;
+B  UPDATE pedido SET estado = 'cancelado', motivo_cancelacion = 'respuesta tardía' WHERE id = 501;
+B  UPDATE existencia e SET unidades = e.unidades + l.cantidad FROM linea_pedido l WHERE l.pedido_id = 501 AND e.producto_id = l.producto_id;
+B  COMMIT;
+C  SELECT p.estado, e.unidades FROM pedido p, existencia e WHERE p.id = 501 AND e.producto_id = 101;

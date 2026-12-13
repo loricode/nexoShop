@@ -1,0 +1,14 @@
+# Lo mismo con REPEATABLE READ: la segunda falla y hay que reintentarla. Esperado: "could not serialize access", vendidas 1.
+C< db/pruebas/preparar.sql
+A  BEGIN ISOLATION LEVEL REPEATABLE READ;
+A  SELECT unidades FROM existencia WHERE producto_id = 101;
+B  BEGIN ISOLATION LEVEL REPEATABLE READ;
+B  SELECT unidades FROM existencia WHERE producto_id = 101;
+A  UPDATE existencia SET unidades = 0 WHERE producto_id = 101;
+B& UPDATE existencia SET unidades = 0 WHERE producto_id = 101;
+pausa 3000
+A  WITH p AS (INSERT INTO pedido (canal) VALUES ('web') RETURNING id) INSERT INTO linea_pedido SELECT id, 101, 1, 45000 FROM p;
+A  COMMIT;
+pausa 800
+B  ROLLBACK;
+C  SELECT (SELECT count(*) FROM linea_pedido WHERE producto_id = 101) AS vendidas, unidades FROM existencia WHERE producto_id = 101;

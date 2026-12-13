@@ -1,0 +1,17 @@
+# RNF-05 · Leer, comparar y guardar, aunque sea dentro de una transacción: la última unidad se vende dos veces.
+# Esperado: vendidas 2, unidades 0.
+C< db/pruebas/preparar.sql
+A  BEGIN;
+A  SELECT unidades FROM existencia WHERE producto_id = 101;
+B  BEGIN;
+B  SELECT unidades FROM existencia WHERE producto_id = 101;
+# Las dos vieron 1 y calcularon 1 - 1 = 0
+A  UPDATE existencia SET unidades = 0 WHERE producto_id = 101;
+B& UPDATE existencia SET unidades = 0 WHERE producto_id = 101;
+pausa 3000
+A  WITH p AS (INSERT INTO pedido (canal) VALUES ('web') RETURNING id) INSERT INTO linea_pedido SELECT id, 101, 1, 45000 FROM p;
+A  COMMIT;
+pausa 800
+B  WITH p AS (INSERT INTO pedido (canal) VALUES ('whatsapp') RETURNING id) INSERT INTO linea_pedido SELECT id, 101, 1, 45000 FROM p;
+B  COMMIT;
+C  SELECT (SELECT count(*) FROM linea_pedido WHERE producto_id = 101) AS vendidas, unidades FROM existencia WHERE producto_id = 101;
