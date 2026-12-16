@@ -2,6 +2,7 @@ package com.nexoshop.catalogo.internal;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,15 +27,25 @@ class CategoriaServicio {
         return categorias.findById(id).map(CategoriaRespuesta::de);
     }
 
+    // El UNIQUE de la tabla decide si el nombre está repetido; flush() hace que falle aquí, dentro del try
     @Transactional
     CategoriaRespuesta crear(CategoriaSolicitud solicitud) {
-        return CategoriaRespuesta.de(categorias.save(new Categoria(solicitud.nombre())));
+        try {
+            return CategoriaRespuesta.de(categorias.saveAndFlush(new Categoria(solicitud.nombre())));
+        } catch (DataIntegrityViolationException e) {
+            throw new Conflicto("Ya existe la categoría " + solicitud.nombre());
+        }
     }
 
     @Transactional
     Optional<CategoriaRespuesta> renombrar(long id, CategoriaSolicitud solicitud) {
         return categorias.findById(id).map(c -> {
-            c.renombrar(solicitud.nombre());
+            try {
+                c.renombrar(solicitud.nombre());
+                categorias.flush();
+            } catch (DataIntegrityViolationException e) {
+                throw new Conflicto("Ya existe la categoría " + solicitud.nombre());
+            }
             return CategoriaRespuesta.de(c);
         });
     }
@@ -42,7 +53,12 @@ class CategoriaServicio {
     @Transactional
     boolean eliminar(long id) {
         if (!categorias.existsById(id)) return false;
-        categorias.deleteById(id);
+        try {
+            categorias.deleteById(id);
+            categorias.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw new Conflicto("La categoría " + id + " tiene productos: muévelos antes de eliminarla");
+        }
         return true;
     }
 }

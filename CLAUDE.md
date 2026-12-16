@@ -34,6 +34,12 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 - Nunca devolver ni recibir entidades JPA: DTO como `record` (`ProductoSolicitud` sin id, `ProductoRespuesta`)
 - Listas por páginas (`Pagina<T>`, 20 por defecto, máximo 100); `POST` → 201 + `Location`; `DELETE` → 204;
   lo que no existe → 404. No cambiar la forma de un endpoint que ya se usa (la búsqueda `?nombre=` del frontend)
+- Errores (lección 33): validar la entrada en el DTO con Bean Validation y `@Valid` (`@NotBlank`, no `@NotNull`, para textos),
+  con las mismas reglas de la tabla; todos los errores como `ProblemDetail` (`errores/ManejadorDeErrores`): 400 dato mal
+  enviado, 404 no existe, 409 choca con los datos (la restricción de la base decide, con `flush()` dentro del `try`),
+  500 solo lo inesperado. Nunca enviar al cliente SQL, nombres de tablas ni trazas: van al registro
+- OpenAPI (springdoc, `/swagger-ui.html`): cada endpoint con su `@Operation` y sus códigos reales (201, 204 y los errores
+  con `@Responde400`/`404`/`409`); `OpenApiTest` compara la carta con la API: si cambias un código, actualízalo ahí
 
 ## Decisiones de arquitectura
 - Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)

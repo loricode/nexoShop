@@ -1,9 +1,12 @@
 package com.nexoshop.catalogo.internal;
 
 import java.util.Optional;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 // La cocina de los productos. Convierte a DTO aquí, dentro de la transacción: la categoría se carga a pedido (LAZY)
 @Service
@@ -42,16 +45,24 @@ class ProductoServicio {
         });
     }
 
+    // La llave foránea decide si se puede borrar (no se pregunta antes: eso sería leer, comparar y guardar).
+    // flush() envía el DELETE aquí, dentro del try, y no al confirmar la transacción.
     @Transactional
     boolean eliminar(long id) {
         if (!productos.existsById(id)) return false;
-        productos.deleteById(id);
+        try {
+            productos.deleteById(id);
+            productos.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw new Conflicto("El producto " + id + " tiene existencias o pedidos: no se puede eliminar");
+        }
         return true;
     }
 
-    // Lección 33: esto será un 400 con un mensaje claro
+    // Una categoría que no existe es un dato mal enviado: 400, no 404 (la ruta sí existe)
     private Categoria categoria(Long id) {
         if (id == null) return null;
-        return categorias.findById(id).orElseThrow(() -> new IllegalArgumentException("La categoría " + id + " no existe"));
+        return categorias.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.BAD_REQUEST, "La categoría " + id + " no existe"));
     }
 }

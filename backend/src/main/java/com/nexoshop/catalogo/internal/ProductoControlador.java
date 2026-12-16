@@ -1,5 +1,13 @@
 package com.nexoshop.catalogo.internal;
 
+import com.nexoshop.catalogo.internal.RespuestasDeError.Responde400;
+import com.nexoshop.catalogo.internal.RespuestasDeError.Responde404;
+import com.nexoshop.catalogo.internal.RespuestasDeError.Responde409;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 // El mesero de los productos. La búsqueda por nombre (?nombre=) sigue en CatalogoControlador: el frontend la usa.
+@Tag(name = "Productos", description = "Catálogo de NexoShop (RF-19)")
 @RestController
 @RequestMapping("/api/catalogo/productos")
 class ProductoControlador {
@@ -25,33 +34,48 @@ class ProductoControlador {
         this.servicio = servicio;
     }
 
-    // ?page=0&size=20&sort=nombre · RF-19: ?categoria=1
+    // OpenAPI admite una sola operación por ruta y verbo: esta y la búsqueda (?nombre=) se documentan juntas
+    @Operation(summary = "Listar por páginas o buscar por nombre",
+            description = "Sin ?nombre=: una página (20 por defecto, máximo 100) y ?categoria= filtra (RF-19). "
+                    + "Con ?nombre=: la búsqueda de la lección 22, una lista sin páginas")
     @GetMapping(params = "!nombre")
     Pagina<ProductoRespuesta> listar(@RequestParam(required = false) Long categoria,
-                                     @PageableDefault(size = 20, sort = "nombre") Pageable pagina) {
+                                     @ParameterObject @PageableDefault(size = 20, sort = "nombre") Pageable pagina) {
         return servicio.listar(categoria, pagina);
     }
 
+    @Operation(summary = "Obtener un producto")
+    @Responde404
     @GetMapping("/{id}")
-    ResponseEntity<ProductoRespuesta> obtener(@PathVariable long id) {
-        return ResponseEntity.of(servicio.obtener(id));                      // 200 o 404
+    ProductoRespuesta obtener(@PathVariable long id) {
+        return servicio.obtener(id).orElseThrow(() -> new NoEncontrado("El producto", id));     // 404
     }
 
+    @Operation(summary = "Crear un producto")
+    @ApiResponse(responseCode = "201", description = "Creado; la ruta del nuevo producto va en Location")
+    @Responde400
     @PostMapping
-    ResponseEntity<ProductoRespuesta> crear(@RequestBody ProductoSolicitud solicitud) {
+    ResponseEntity<ProductoRespuesta> crear(@Valid @RequestBody ProductoSolicitud solicitud) {
         var creado = servicio.crear(solicitud);
         var ubicacion = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(creado.id()).toUri();
         return ResponseEntity.created(ubicacion).body(creado);               // 201 + Location
     }
 
+    @Operation(summary = "Reemplazar nombre, precio y categoría")
+    @Responde400
+    @Responde404
     @PutMapping("/{id}")
-    ResponseEntity<ProductoRespuesta> reemplazar(@PathVariable long id, @RequestBody ProductoSolicitud solicitud) {
-        return ResponseEntity.of(servicio.reemplazar(id, solicitud));        // 200 o 404
+    ProductoRespuesta reemplazar(@PathVariable long id, @Valid @RequestBody ProductoSolicitud solicitud) {
+        return servicio.reemplazar(id, solicitud).orElseThrow(() -> new NoEncontrado("El producto", id));
     }
 
+    @Operation(summary = "Eliminar un producto")
+    @ApiResponse(responseCode = "204", description = "Eliminado")
+    @Responde404
+    @Responde409
     @DeleteMapping("/{id}")
     ResponseEntity<Void> eliminar(@PathVariable long id) {
-        return servicio.eliminar(id) ? ResponseEntity.noContent().build()    // 204
-                                     : ResponseEntity.notFound().build();    // 404
+        if (!servicio.eliminar(id)) throw new NoEncontrado("El producto", id);
+        return ResponseEntity.noContent().build();                           // 204
     }
 }
