@@ -45,6 +45,7 @@ class ProductoControlador {
     }
 
     @Operation(summary = "Obtener un producto")
+    @ApiResponse(responseCode = "200", description = "El producto")   // con un @ApiResponse, springdoc ya no pone el 200
     @Responde404
     @GetMapping("/{id}")
     ProductoRespuesta obtener(@PathVariable long id) {
@@ -62,6 +63,7 @@ class ProductoControlador {
     }
 
     @Operation(summary = "Reemplazar nombre, precio y categoría")
+    @ApiResponse(responseCode = "200", description = "El producto cambiado")
     @Responde400
     @Responde404
     @PutMapping("/{id}")

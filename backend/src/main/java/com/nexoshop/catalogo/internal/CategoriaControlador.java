@@ -38,6 +38,7 @@ class CategoriaControlador {
     }
 
     @Operation(summary = "Obtener una categoría")
+    @ApiResponse(responseCode = "200", description = "La categoría")
     @Responde404
     @GetMapping("/{id}")
     CategoriaRespuesta obtener(@PathVariable long id) {
@@ -56,6 +57,7 @@ class CategoriaControlador {
     }
 
     @Operation(summary = "Renombrar una categoría")
+    @ApiResponse(responseCode = "200", description = "La categoría renombrada")
     @Responde400
     @Responde404
     @Responde409

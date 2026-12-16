@@ -4,7 +4,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.jayway.jsonpath.JsonPath;
 import com.nexoshop.TestcontainersConfiguration;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,6 +40,16 @@ class OpenApiTest {
                 .andExpect(jsonPath(UNO + ".get.responses['404']").exists())
                 .andExpect(jsonPath(UNO + ".delete.responses['204']").exists())
                 .andExpect(jsonPath(UNO + ".delete.responses['409']").exists());
+    }
+
+    // Cada operación dice qué responde cuando sale bien. Agregar un @ApiResponse de error borraba el 200.
+    @Test
+    void cadaOperacionTieneSuRespuestaExitosa() throws Exception {
+        String carta = mvc.perform(get("/v3/api-docs")).andReturn().getResponse().getContentAsString();
+        List<Map<String, Object>> operaciones = JsonPath.read(carta, "$.paths.*.*");
+        assertThat(operaciones).hasSize(10).allSatisfy(op -> assertThat(((Map<?, ?>) op.get("responses")).keySet())
+                .as(String.valueOf(op.get("summary")))
+                .anySatisfy(codigo -> assertThat(codigo.toString()).startsWith("2")));
     }
 
     // Las mismas reglas de Bean Validation aparecen en el esquema
