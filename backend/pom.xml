@@ -52,6 +52,12 @@
 			<groupId>org.springframework.modulith</groupId>
 			<artifactId>spring-modulith-starter-core</artifactId>
 		</dependency>
+		<!-- Lección 34: Spring Security y JWT con el resource server oficial (Nimbus). En Boot 4 el starter se llama
+		     spring-boot-starter-security-oauth2-resource-server; spring-boot-starter-oauth2-resource-server está obsoleto -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
+		</dependency>
 		<!-- OpenAPI y Swagger UI. La 3.x es la de Spring Boot 4 (la 2.x es de Spring Boot 3) -->
 		<dependency>
 			<groupId>org.springdoc</groupId>
@@ -81,6 +87,11 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

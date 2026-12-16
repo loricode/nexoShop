@@ -41,6 +41,19 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 - OpenAPI (springdoc, `/swagger-ui.html`): cada endpoint con su `@Operation` y sus códigos reales (201, 204 y los errores
   con `@Responde400`/`404`/`409`); `OpenApiTest` compara la carta con la API: si cambias un código, actualízalo ahí
 
+## Seguridad (lección 34)
+- Módulo `usuarios`: registro y `POST /api/auth/login`. Los tokens los emite `Tokens` (JwtEncoder) y los comprueba el
+  resource server de Spring (`spring-boot-starter-security-oauth2-resource-server`): nunca un filtro JWT escrito a mano
+- Contraseñas: `PasswordEncoder` (bcrypt con sal, `{bcrypt}…`), nunca en texto legible (RNF-02); máximo 72 bytes
+  (`@HastaBytes`); ningún DTO con contraseña se imprime: `toString()` la oculta. Prueba: buscar la contraseña de prueba
+  en la base y en los registros
+- El rol nunca viene del cliente: quien se registra es `cliente`. El token lleva `sub`, `rol`, `iss` y `exp` (30 min)
+- El secreto de los tokens solo en `.env` (`NEXOSHOP_JWT_SECRETO`, 32 bytes o más); en las pruebas,
+  `src/test/resources/config/application.properties`
+- Login fallido: la misma respuesta si el usuario no existe o la contraseña está mal (401 "Usuario o contraseña incorrectos")
+- Sin sesión: `GET /api/catalogo/**` (RF-18), registro, login y la documentación. Lo demás pide token; los permisos por
+  rol (RF-17) son de la lección 35
+
 ## Decisiones de arquitectura
 - Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)
 - Antes de proponer un cambio de arquitectura, lee la ADR que corresponde

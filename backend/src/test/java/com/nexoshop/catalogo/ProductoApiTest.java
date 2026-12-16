@@ -17,9 +17,12 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 // Lección 32: la API de productos y categorías (RF-19), con PostgreSQL real
+// Lección 34: escribir en el catálogo pide sesión; aquí se prueba la API, la seguridad está en AuthApiTest
+@WithMockUser
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)

@@ -5,6 +5,7 @@ import com.nexoshop.catalogo.internal.RespuestasDeError.Responde404;
 import com.nexoshop.catalogo.internal.RespuestasDeError.Responde409;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -49,6 +50,7 @@ class CategoriaControlador {
     @ApiResponse(responseCode = "201", description = "Creada; la ruta de la nueva categoría va en Location")
     @Responde400
     @Responde409
+    @SecurityRequirement(name = "bearer")
     @PostMapping
     ResponseEntity<CategoriaRespuesta> crear(@Valid @RequestBody CategoriaSolicitud solicitud) {
         var creada = servicio.crear(solicitud);
@@ -61,6 +63,7 @@ class CategoriaControlador {
     @Responde400
     @Responde404
     @Responde409
+    @SecurityRequirement(name = "bearer")
     @PutMapping("/{id}")
     CategoriaRespuesta renombrar(@PathVariable long id, @Valid @RequestBody CategoriaSolicitud solicitud) {
         return servicio.renombrar(id, solicitud).orElseThrow(() -> new NoEncontrado("La categoría", id));
@@ -70,6 +73,7 @@ class CategoriaControlador {
     @ApiResponse(responseCode = "204", description = "Eliminada")
     @Responde404
     @Responde409
+    @SecurityRequirement(name = "bearer")
     @DeleteMapping("/{id}")
     ResponseEntity<Void> eliminar(@PathVariable long id) {
         if (!servicio.eliminar(id)) throw new NoEncontrado("La categoría", id);
