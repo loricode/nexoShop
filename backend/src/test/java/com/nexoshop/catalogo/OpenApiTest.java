@@ -39,7 +39,11 @@ class OpenApiTest {
                 .andExpect(jsonPath(PRODUCTOS + ".post.responses['400']").exists())
                 .andExpect(jsonPath(UNO + ".get.responses['404']").exists())
                 .andExpect(jsonPath(UNO + ".delete.responses['204']").exists())
-                .andExpect(jsonPath(UNO + ".delete.responses['409']").exists());
+                .andExpect(jsonPath(UNO + ".delete.responses['409']").exists())
+                .andExpect(jsonPath(UNO + ".delete.responses['401']").exists())
+                .andExpect(jsonPath(UNO + ".delete.responses['403']").exists())
+                .andExpect(jsonPath(UNO + ".delete.security[0].bearer").exists())
+                .andExpect(jsonPath(UNO + ".get.responses['403']").doesNotExist());
     }
 
     // Cada operación dice qué responde cuando sale bien. Agregar un @ApiResponse de error borraba el 200.
@@ -47,7 +51,7 @@ class OpenApiTest {
     void cadaOperacionTieneSuRespuestaExitosa() throws Exception {
         String carta = mvc.perform(get("/v3/api-docs")).andReturn().getResponse().getContentAsString();
         List<Map<String, Object>> operaciones = JsonPath.read(carta, "$.paths.*.*");
-        assertThat(operaciones).hasSize(12).allSatisfy(op -> assertThat(((Map<?, ?>) op.get("responses")).keySet())
+        assertThat(operaciones).hasSize(13).allSatisfy(op -> assertThat(((Map<?, ?>) op.get("responses")).keySet())
                 .as(String.valueOf(op.get("summary")))
                 .anySatisfy(codigo -> assertThat(codigo.toString()).startsWith("2")));
     }

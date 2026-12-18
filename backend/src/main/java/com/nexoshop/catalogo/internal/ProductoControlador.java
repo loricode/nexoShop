@@ -3,9 +3,9 @@ package com.nexoshop.catalogo.internal;
 import com.nexoshop.catalogo.internal.RespuestasDeError.Responde400;
 import com.nexoshop.catalogo.internal.RespuestasDeError.Responde404;
 import com.nexoshop.catalogo.internal.RespuestasDeError.Responde409;
+import com.nexoshop.usuarios.SoloAdministrador;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springdoc.core.annotations.ParameterObject;
@@ -56,7 +56,7 @@ class ProductoControlador {
     @Operation(summary = "Crear un producto")
     @ApiResponse(responseCode = "201", description = "Creado; la ruta del nuevo producto va en Location")
     @Responde400
-    @SecurityRequirement(name = "bearer")
+    @SoloAdministrador
     @PostMapping
     ResponseEntity<ProductoRespuesta> crear(@Valid @RequestBody ProductoSolicitud solicitud) {
         var creado = servicio.crear(solicitud);
@@ -68,7 +68,7 @@ class ProductoControlador {
     @ApiResponse(responseCode = "200", description = "El producto cambiado")
     @Responde400
     @Responde404
-    @SecurityRequirement(name = "bearer")
+    @SoloAdministrador
     @PutMapping("/{id}")
     ProductoRespuesta reemplazar(@PathVariable long id, @Valid @RequestBody ProductoSolicitud solicitud) {
         return servicio.reemplazar(id, solicitud).orElseThrow(() -> new NoEncontrado("El producto", id));
@@ -78,7 +78,7 @@ class ProductoControlador {
     @ApiResponse(responseCode = "204", description = "Eliminado")
     @Responde404
     @Responde409
-    @SecurityRequirement(name = "bearer")
+    @SoloAdministrador
     @DeleteMapping("/{id}")
     ResponseEntity<Void> eliminar(@PathVariable long id) {
         if (!servicio.eliminar(id)) throw new NoEncontrado("El producto", id);

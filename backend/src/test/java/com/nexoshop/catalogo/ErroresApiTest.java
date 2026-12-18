@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 // Lección 33: todos los errores con la misma forma (ProblemDetail, RFC 9457) y el código correcto
 // Lección 34: escribir en el catálogo pide sesión; aquí se prueba la API, la seguridad está en AuthApiTest
-@WithMockUser
+@WithMockUser(roles = "administrador")
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)

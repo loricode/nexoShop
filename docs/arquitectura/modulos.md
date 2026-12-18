@@ -11,6 +11,7 @@
 |---|---|---|---|---|
 | **catalogo** | Qué se vende y cómo se encuentra | `producto` (id, nombre) | No sabe cuántas unidades hay | RF-01, RF-02, RF-18 |
 | **inventario** | Cuántas unidades hay y quién las cambia | `existencia` (producto_id, unidades) | No sabe de pedidos ni de canales | RF-07, RF-11, RF-13, RNF-05 |
+| **usuarios** | Las cuentas, los roles y la seguridad de la API | `usuario` | No sabe qué se vende | RF-16, RF-17, RNF-02 |
 | **pedidos** | Los pedidos y su estado | (próximamente `pedido`) | No cambia unidades: se las pide al inventario | RF-06, RF-10, RF-11 |
 
 Regla para decidir: **cada dato tiene un solo dueño**, y solo el dueño lo cambia. Las existencias se mueven
@@ -21,6 +22,7 @@ del catálogo al inventario porque las cambian tres canales y las correcciones d
 | Módulo | Puerta | Qué ofrece |
 |---|---|---|
 | catalogo | `CatalogoServicio` | `buscar(texto)` → `ProductoEncontrado(id, nombre, disponible)` |
+| usuarios | `@SoloAdministrador` | El guardia de una operación: solo el rol administrador ([permisos](../seguridad/permisos.md)) |
 | inventario | `Inventario` | `disponible(productoId)`, `hayUnidades(productoId, cantidad)`, `apartar(productoId, cantidad)`, `liberar(productoId, cantidad)` |
 | pedidos | `PedidosServicio` | `alcanzanLasUnidades(productoId, cantidad)`, `confirmar(productoId, cantidad)` |
 
@@ -35,6 +37,7 @@ comparaba y guardaba en Java: con 20 confirmaciones a la vez sobre 1 unidad, apa
 ```mermaid
 flowchart LR
   catalogo -->|disponible| inventario
+  catalogo -->|SoloAdministrador| usuarios
   pedidos -->|hayUnidades · apartar · liberar| inventario
 ```
 
@@ -58,7 +61,6 @@ Sin ciclos: `./mvnw test -Dtest=ModularidadTest`.
 |---|---|---|
 | ventas (mostrador) | HU-05 | inventario |
 | reportes | HU-09 | eventos de pedidos y ventas |
-| cuentas (roles) | HU-10 | Se decide en el módulo 8 (seguridad) |
 
 ## Pendientes
 

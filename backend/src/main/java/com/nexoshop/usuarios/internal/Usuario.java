@@ -6,7 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
-// RF-16, RF-17, RNF-02. La tabla es de la lección 30 (V3). Sin setters: nadie cambia el rol desde afuera.
+// RF-16, RF-17, RNF-02. La tabla es de la lección 30 (V3). Sin setters: el rol solo cambia con cambiarRol.
 @Entity
 class Usuario {
 
@@ -28,13 +28,17 @@ class Usuario {
     protected Usuario() {
     }
 
-    // Quien se registra solo puede ser cliente. Los demás roles los asigna un administrador (lección 35)
+    // Quien se registra solo puede ser cliente. Los demás roles los asigna un administrador
     static Usuario cliente(String usuario, String hashContrasena) {
         var u = new Usuario();
         u.usuario = usuario;
         u.hashContrasena = hashContrasena;
         u.rol = CLIENTE;
         return u;
+    }
+
+    void cambiarRol(String nuevo) {
+        this.rol = nuevo;
     }
 
     Long getId() { return id; }

@@ -1,5 +1,6 @@
 package com.nexoshop.errores;
 
+import io.swagger.v3.oas.annotations.Hidden;
 import java.util.Map;
 import java.util.TreeMap;
 import org.slf4j.Logger;
@@ -10,6 +11,8 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -46,6 +49,23 @@ class ManejadorDeErrores extends ResponseEntityExceptionHandler {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(status,
                 "El cuerpo no se pudo leer: debe ser JSON y cada campo, del tipo correcto");
         return handleExceptionInternal(ex, problema, headers, status, request);
+    }
+
+    // @Hidden: springdoc agregaría estos códigos a todas las operaciones, también a las públicas. Los cuenta @SoloAdministrador.
+    // 401: no sé quién eres (RF-16). Llega desde la cadena de filtros (SeguridadConfig)
+    @Hidden
+    @ExceptionHandler(AuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    ProblemDetail sinSesion(AuthenticationException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Inicia sesión para continuar");
+    }
+
+    // 403: sé quién eres, pero tu rol no puede (RF-17, HU-10). Sin este método, @PreAuthorize caía en el 500 de abajo
+    @Hidden
+    @ExceptionHandler(AccessDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    ProblemDetail sinPermiso(AccessDeniedException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "No tienes permiso");
     }
 
     // Lo que nadie previó (la base caída, un error de programación) es culpa del servidor: 500.

@@ -51,8 +51,16 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
 - El secreto de los tokens solo en `.env` (`NEXOSHOP_JWT_SECRETO`, 32 bytes o más); en las pruebas,
   `src/test/resources/config/application.properties`
 - Login fallido: la misma respuesta si el usuario no existe o la contraseña está mal (401 "Usuario o contraseña incorrectos")
-- Sin sesión: `GET /api/catalogo/**` (RF-18), registro, login y la documentación. Lo demás pide token; los permisos por
-  rol (RF-17) son de la lección 35
+- Sin sesión: `GET /api/catalogo/**` (RF-18), registro, login y la documentación. Lo demás pide token
+
+## Permisos (lección 35)
+- La matriz de roles y operaciones está en `docs/seguridad/permisos.md`. Operación nueva: primero su fila en la matriz,
+  después el código. `PermisosTest` prueba cada combinación y falla si una operación no está en la matriz
+- Mínimo privilegio: si ningún requisito dice quién puede, solo `administrador`, y pregunta
+- Qué es público: `SeguridadConfig` (gana la primera regla que coincide). Qué rol: `@SoloAdministrador` sobre el método;
+  los roles, en minúsculas como en la tabla. Para otro rol, una anotación igual en la puerta de `usuarios`
+- 401 = no sé quién eres; 403 "No tienes permiso" = sé quién eres, pero no puedes. Los dos, como `ProblemDetail`
+- Un cambio de rol vale desde el próximo inicio de sesión (el token viejo dura 30 min como máximo)
 
 ## Decisiones de arquitectura
 - Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)

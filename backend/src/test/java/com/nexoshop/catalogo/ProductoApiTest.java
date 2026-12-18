@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 // Lección 32: la API de productos y categorías (RF-19), con PostgreSQL real
 // Lección 34: escribir en el catálogo pide sesión; aquí se prueba la API, la seguridad está en AuthApiTest
-@WithMockUser
+@WithMockUser(roles = "administrador")
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)

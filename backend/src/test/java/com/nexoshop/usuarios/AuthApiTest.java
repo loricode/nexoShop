@@ -3,6 +3,8 @@ package com.nexoshop.usuarios;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.hamcrest.Matchers.startsWith;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -156,10 +158,13 @@ class AuthApiTest {
     }
 
     @Test
-    void conTokenSePuedeEscribirYSinTokenNo() throws Exception {
+    void sinTokenEs401YConTokenDeClienteEs403() throws Exception {
         registrar("ana", CONTRASENA);
-        crearCategoria(null).andExpect(status().isUnauthorized());
-        crearCategoria(token("ana", CONTRASENA)).andExpect(status().isCreated());
+        crearCategoria(null).andExpect(status().isUnauthorized())
+                .andExpect(header().string("WWW-Authenticate", startsWith("Bearer")))
+                .andExpect(jsonPath("$.detail").value("Inicia sesión para continuar"));
+        crearCategoria(token("ana", CONTRASENA)).andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value("No tienes permiso"));
     }
 
     // RF-18: el catálogo se consulta sin iniciar sesión

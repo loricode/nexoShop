@@ -171,6 +171,7 @@ P1 a P4 vienen del PRD. **P5 es nueva**: agrégala también al PRD.
 | P3 | ¿Qué necesitan los clientes antes de comprar? | HU-01 a HU-04 | Dueña (por confirmar) |
 | P4 | ¿Cuánto tiempo deben permanecer apartadas las unidades? | HU-03, HU-06 | Vendedora (por confirmar) |
 | P5 | ¿Qué pasa con el pedido y las unidades si el pago se rechaza? | HU-04 | Dueña (por confirmar) |
+| P11 | ¿Solo la dueña cambia el catálogo, o también los operadores? (P6 a P10 están en otros documentos) | HU-10 | Dueña (por confirmar) |
 
 ## Historial
 

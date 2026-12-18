@@ -2,6 +2,7 @@ package com.nexoshop.usuarios.internal;
 
 import java.nio.charset.StandardCharsets;
 import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
@@ -24,11 +26,15 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 // La cadena de filtros: cada pedido pasa por los guardias de Spring Security antes de llegar al controlador.
 // El filtro que lee y comprueba el token (BearerTokenAuthenticationFilter) es de Spring: no se escribe a mano.
 @Configuration
+@EnableMethodSecurity   // sin esto, @PreAuthorize no hace nada y nadie avisa
 class SeguridadConfig {
 
     private final SecretKeySpec clave;
@@ -42,7 +48,7 @@ class SeguridadConfig {
     }
 
     @Bean
-    SecurityFilterChain cadena(HttpSecurity http) throws Exception {
+    SecurityFilterChain cadena(HttpSecurity http, AuthenticationEntryPoint sinSesion) throws Exception {
         http
             .csrf(c -> c.disable())                       // sin cookies de sesión: el token va en el encabezado
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -50,9 +56,21 @@ class SeguridadConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/catalogo/**").permitAll()          // RF-18
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                .anyRequest().authenticated())                                         // los roles: lección 35
-            .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(rolDelToken())));
+                .anyRequest().authenticated())        // qué rol: @SoloAdministrador en cada operación (RF-17)
+            .oauth2ResourceServer(o -> o
+                .authenticationEntryPoint(sinSesion)
+                .jwt(j -> j.jwtAuthenticationConverter(rolDelToken())));
         return http.build();
+    }
+
+    // 401: el encabezado WWW-Authenticate lo pone Spring; el cuerpo (ProblemDetail), ManejadorDeErrores
+    @Bean
+    AuthenticationEntryPoint sinSesion(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver errores) {
+        var bearer = new BearerTokenAuthenticationEntryPoint();
+        return (pedido, respuesta, ex) -> {
+            bearer.commence(pedido, respuesta, ex);
+            errores.resolveException(pedido, respuesta, null, ex);
+        };
     }
 
     // Comprueba la firma, que lo emitió NexoShop y que no venció (exp, con 60 s de tolerancia)
@@ -68,7 +86,7 @@ class SeguridadConfig {
         return NimbusJwtEncoder.withSecretKey(clave).algorithm(MacAlgorithm.HS256).build();
     }
 
-    // El claim "rol" se vuelve ROLE_cliente, ROLE_operador… (los usa la lección 35)
+    // El claim "rol" se vuelve ROLE_cliente, ROLE_operador… hasRole('administrador') busca ROLE_administrador, en minúsculas
     private JwtAuthenticationConverter rolDelToken() {
         var roles = new JwtGrantedAuthoritiesConverter();
         roles.setAuthoritiesClaimName("rol");
