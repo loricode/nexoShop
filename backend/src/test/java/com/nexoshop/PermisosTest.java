@@ -78,7 +78,7 @@ class PermisosTest {
     void comprobar(Permiso p) throws Exception {
         // Un id que no existe: si el guardia deja pasar, la respuesta es 404 y no se daña nada
         var pedido = request(p.verbo(), p.ruta().replace("{id}", "999999"))
-                .contentType(MediaType.APPLICATION_JSON).content("{\"nombre\":\"Prueba de permisos\",\"rol\":\"cliente\"}");
+                .contentType(MediaType.APPLICATION_JSON).content("{\"nombre\":\"Prueba de permisos\",\"rol\":\"cliente\",\"productos\":[]}");
         if (!p.quien().equals("sin sesión")) pedido.header("Authorization", "Bearer " + token(p.quien()));
         int codigo = mvc.perform(pedido).andReturn().getResponse().getStatus();
         if (p.puede()) assertThat(codigo).isNotIn(401, 403).isLessThan(500);

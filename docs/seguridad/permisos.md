@@ -31,10 +31,14 @@
 | Crear una categoría | `POST /api/catalogo/categorias` | ❌ | ❌ | ❌ | ✅ |
 | Renombrar una categoría | `PUT /api/catalogo/categorias/{id}` | ❌ | ❌ | ❌ | ✅ |
 | Eliminar una categoría | `DELETE /api/catalogo/categorias/{id}` | ❌ | ❌ | ❌ | ✅ |
+| Calcular el carrito | `POST /api/carrito` | ❌ | ✅ | ❌ | ❌ |
 | Cambiar el rol de una cuenta | `PUT /api/usuarios/{id}/rol` | ❌ | ❌ | ❌ | ✅ |
 
 ❌ sin sesión responde **401** (no sé quién eres); ❌ con sesión, **403** "No tienes permiso" (sé quién eres, pero no puedes).
 La documentación (`/swagger-ui.html`, `/v3/api-docs`) se lee sin sesión en desarrollo.
+
+El carrito es del cliente: comprar en línea es F-04 y HU-02, y F-08 solo deja sin sesión a quien consulta el catálogo.
+Las ventas del mostrador y de WhatsApp tendrán sus propias operaciones para el operador.
 
 ## Operaciones que vienen (todavía sin construir ni probar)
 
@@ -48,7 +52,7 @@ La documentación (`/swagger-ui.html`, `/v3/api-docs`) se lee sin sesión en des
 ## Dónde se revisa
 
 1. **La entrada** (`SeguridadConfig`): qué rutas son públicas. Todo lo demás pide un token.
-2. **Cada puerta** (`@SoloAdministrador` sobre el método): qué rol puede entrar. Necesita `@EnableMethodSecurity`.
+2. **Cada puerta** (`@SoloAdministrador` o `@SoloCliente` sobre el método): qué rol puede entrar. Necesita `@EnableMethodSecurity`.
 
 Esconder un botón en el frontend no es un permiso: la API revisa siempre (RNF-02).
 

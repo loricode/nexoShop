@@ -1,6 +1,6 @@
 # NexoShop
 
-Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos; pagos todavía no existe).
+Tienda virtual empresarial · monolito modular (catálogo, inventario, carrito, pedidos y usuarios; pagos todavía no existe).
 
 ## Stack
 - Backend: Java 21 + Spring Boot, en `backend/`
@@ -61,6 +61,15 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario y pedidos;
   los roles, en minúsculas como en la tabla. Para otro rol, una anotación igual en la puerta de `usuarios`
 - 401 = no sé quién eres; 403 "No tienes permiso" = sé quién eres, pero no puedes. Los dos, como `ProblemDetail`
 - Un cambio de rol vale desde el próximo inicio de sesión (el token viejo dura 30 min como máximo)
+
+## Carrito y precios (lección 36)
+- El navegador guarda el carrito y envía solo `productoId` y `cantidad`; `POST /api/carrito` pone el precio de hoy, revisa y
+  calcula. Nunca usar un precio, un nombre o un total que venga del cliente
+- Calcular no aparta unidades (RF-03): se apartan al confirmar el pedido
+- Sumar las cantidades del mismo producto antes de comparar con las existencias (RF-04), en `long`
+- Dinero: `BigDecimal` desde la base o desde texto (nunca `new BigDecimal(double)`), comparar con `compareTo`, no `equals`
+- Se llama `subtotal`: descuentos, impuestos y dónde se redondea esperan a P8. No los inventes: pregunta
+- Los enteros del JSON no aceptan decimales (`accept-float-as-int=false`); 409 con un aviso por producto
 
 ## Decisiones de arquitectura
 - Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)

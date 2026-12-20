@@ -1,6 +1,10 @@
 package com.nexoshop.inventario;
 
+import com.nexoshop.inventario.internal.Existencia;
 import com.nexoshop.inventario.internal.ExistenciaRepositorio;
+import java.util.Collection;
+import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +27,13 @@ public class Inventario {
     @Transactional(readOnly = true)
     public boolean hayUnidades(long productoId, int cantidad) {
         return existencias.findById(productoId).map(e -> e.getUnidades() >= cantidad).orElse(false);
+    }
+
+    // RF-04: cuántas hay ahora, sin apartarlas. Un producto sin registro no aparece: tiene 0.
+    @Transactional(readOnly = true)
+    public Map<Long, Integer> unidades(Collection<Long> productos) {
+        return existencias.findAllById(productos).stream()
+                .collect(Collectors.toMap(Existencia::getProductoId, Existencia::getUnidades));
     }
 
     // RF-06, RF-10: aparta las unidades de un pedido confirmado, solo si alcanzan.

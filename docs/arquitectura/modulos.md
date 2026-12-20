@@ -12,6 +12,7 @@
 | **catalogo** | Qué se vende y cómo se encuentra | `producto` (id, nombre) | No sabe cuántas unidades hay | RF-01, RF-02, RF-18 |
 | **inventario** | Cuántas unidades hay y quién las cambia | `existencia` (producto_id, unidades) | No sabe de pedidos ni de canales | RF-07, RF-11, RF-13, RNF-05 |
 | **usuarios** | Las cuentas, los roles y la seguridad de la API | `usuario` | No sabe qué se vende | RF-16, RF-17, RNF-02 |
+| **carrito** | El cálculo del carrito: precio de hoy, unidades y subtotal | Ninguno: el carrito lo guarda el navegador | No aparta unidades ni decide precios | RF-03, RF-04, RF-05 |
 | **pedidos** | Los pedidos y su estado | (próximamente `pedido`) | No cambia unidades: se las pide al inventario | RF-06, RF-10, RF-11 |
 
 Regla para decidir: **cada dato tiene un solo dueño**, y solo el dueño lo cambia. Las existencias se mueven
@@ -21,9 +22,9 @@ del catálogo al inventario porque las cambian tres canales y las correcciones d
 
 | Módulo | Puerta | Qué ofrece |
 |---|---|---|
-| catalogo | `CatalogoServicio` | `buscar(texto)` → `ProductoEncontrado(id, nombre, disponible)` |
-| usuarios | `@SoloAdministrador` | El guardia de una operación: solo el rol administrador ([permisos](../seguridad/permisos.md)) |
-| inventario | `Inventario` | `disponible(productoId)`, `hayUnidades(productoId, cantidad)`, `apartar(productoId, cantidad)`, `liberar(productoId, cantidad)` |
+| catalogo | `CatalogoServicio` | `buscar(texto)` → `ProductoEncontrado(id, nombre, disponible)`, `enVenta(ids)` → `ProductoEnVenta(id, nombre, precio)` |
+| usuarios | `@SoloAdministrador`, `@SoloCliente` | El guardia de una operación: solo ese rol ([permisos](../seguridad/permisos.md)) |
+| inventario | `Inventario` | `disponible(productoId)`, `hayUnidades(productoId, cantidad)`, `unidades(productos)`, `apartar(productoId, cantidad)`, `liberar(productoId, cantidad)` |
 | pedidos | `PedidosServicio` | `alcanzanLasUnidades(productoId, cantidad)`, `confirmar(productoId, cantidad)` |
 
 La puerta responde lo necesario (sí o no) y **no entrega entidades** ni repositorios.
@@ -38,6 +39,9 @@ comparaba y guardaba en Java: con 20 confirmaciones a la vez sobre 1 unidad, apa
 flowchart LR
   catalogo -->|disponible| inventario
   catalogo -->|SoloAdministrador| usuarios
+  carrito -->|enVenta| catalogo
+  carrito -->|unidades| inventario
+  carrito -->|SoloCliente| usuarios
   pedidos -->|hayUnidades · apartar · liberar| inventario
 ```
 

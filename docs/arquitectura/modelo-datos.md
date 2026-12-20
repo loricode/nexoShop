@@ -91,6 +91,7 @@ erDiagram
 - **El total del pedido no se guarda**: se calcula con las líneas.
 - **Las ventas del mostrador son pedidos** con `canal = 'mostrador'`: así RF-07 se cumple igual para los tres canales.
 - **El carrito no va en la base** por ahora: RF-03 no aparta unidades ni pide guardarlo entre sesiones (revisar con P3).
+  Lo guarda el navegador y `POST /api/carrito` lo calcula (lección 36).
 
 ## Fuera del modelo, a propósito
 
