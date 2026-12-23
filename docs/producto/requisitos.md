@@ -118,6 +118,8 @@ Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**:
 | P8 | ¿Quién fija los precios, cuándo cambian y si incluyen impuestos? | HU-04 · modelo de datos | Dueña (por confirmar) |
 | P9 | ¿Cómo agrupan los productos (categorías, marcas)? ¿Se navega por grupo? | RF-19 · modelo de datos | **Respondida** (dueña, 2026-12-12): por categoría (Café, Panela, Ropa…), cada producto en una sola, sin marcas ni subcategorías; en la tienda se quiere ver los productos de una categoría |
 | P10 | ¿Cuándo un pedido de WhatsApp está "completado"? | RF-15 | Vendedora (por confirmar) |
+| P12 | ¿Se puede cancelar un pedido ya pagado? ¿Qué pasa con el dinero y con las unidades? | RF-08, RF-11 | Dueña (por confirmar) |
+| P13 | ¿Una venta del mostrador queda pagada al registrarla? (propuesta de la lección 37) | RF-09 | Dueña (por confirmar) |
 
 ## Historial
 
@@ -125,3 +127,4 @@ Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**:
 |---|---|---|
 | 0.1 | 2026-11-30 | Primera propuesta para revisar |
 | 0.2 | 2026-12-12 | P9 respondida: RF-19 (categorías) |
+| 0.3 | 2026-12-22 | P12 y P13, de la máquina de estados del pedido (lección 37) |

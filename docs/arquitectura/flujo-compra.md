@@ -12,7 +12,7 @@ sequenceDiagram
   participant I as inventario
   participant BD as PostgreSQL
   C->>W: Confirmar pedido (2 unidades)
-  W->>P: POST /api/pedidos (propuesta)
+  W->>P: POST /api/pedidos
   P->>I: apartar(productoId, 2)
   I->>BD: UPDATE existencia … WHERE unidades >= 2
   BD-->>I: filas cambiadas: 1 o 0
@@ -33,6 +33,8 @@ sequenceDiagram
 - **Un solo mensaje, `apartar`, revisa y descuenta** (RNF-05, HU-03 CA-3). Si el diagrama dibuja "¿hay unidades?" y después
   "descontar", dibuja el error de la lección 25: entre los dos mensajes entra otro pedido.
 - **Las dos ramas** (`alt`): alcanzan o no alcanzan (HU-03 CA-1 y CA-2), con el mensaje que ve el cliente.
+- **Varios productos, una transacción** (lección 37): se apartan en orden de `producto_id`; si uno no alcanza, se devuelve
+  lo ya apartado y no queda ningún pedido. En otro orden, dos pedidos con los mismos productos se bloquean (*deadlock*).
 - **El pago queda como pendiente (P5)**: el diagrama no inventa qué pasa si se rechaza.
 
 ## Reglas para escribir el diagrama
@@ -46,3 +48,4 @@ sequenceDiagram
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 2026-12-05 | Primera propuesta para revisar |
+| 0.2 | 2026-12-22 | Construido: `POST /api/pedidos`, todo o nada (lección 37) |

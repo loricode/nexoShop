@@ -32,27 +32,35 @@
 | Renombrar una categoría | `PUT /api/catalogo/categorias/{id}` | ❌ | ❌ | ❌ | ✅ |
 | Eliminar una categoría | `DELETE /api/catalogo/categorias/{id}` | ❌ | ❌ | ❌ | ✅ |
 | Calcular el carrito | `POST /api/carrito` | ❌ | ✅ | ❌ | ❌ |
+| Confirmar un pedido en línea | `POST /api/pedidos` | ❌ | ✅ | ❌ | ❌ |
+| Registrar un pedido de WhatsApp | `POST /api/pedidos/whatsapp` | ❌ | ❌ | ✅ | ❌ |
+| Registrar una venta del mostrador | `POST /api/pedidos/mostrador` | ❌ | ❌ | ✅ | ❌ |
+| Ver un pedido | `GET /api/pedidos/{id}` | ❌ | ✅ | ✅ | ❌ |
 | Cambiar el rol de una cuenta | `PUT /api/usuarios/{id}/rol` | ❌ | ❌ | ❌ | ✅ |
 
 ❌ sin sesión responde **401** (no sé quién eres); ❌ con sesión, **403** "No tienes permiso" (sé quién eres, pero no puedes).
 La documentación (`/swagger-ui.html`, `/v3/api-docs`) se lee sin sesión en desarrollo.
 
-El carrito es del cliente: comprar en línea es F-04 y HU-02, y F-08 solo deja sin sesión a quien consulta el catálogo.
-Las ventas del mostrador y de WhatsApp tendrán sus propias operaciones para el operador.
+El carrito y el pedido en línea son del cliente: comprar en línea es F-04 y HU-02, y F-08 solo deja sin sesión a quien
+consulta el catálogo. WhatsApp y el mostrador son del operador (F-02, F-03). El canal sale de la ruta, nunca del cuerpo.
+
+**Datos propios:** la matriz dice qué rol entra; no basta. Un cliente ve **solo sus** pedidos: el de otra persona responde
+**404**, como si no existiera, para no confirmar que existe. El operador ve todos. Lo prueba `PedidoApiTest`, no `PermisosTest`.
+La administradora no registra ni ve pedidos sueltos: su operación es el informe (F-07). Si lo necesita, se pregunta.
 
 ## Operaciones que vienen (todavía sin construir ni probar)
 
 | Operación | Quién | De dónde sale |
 |---|---|---|
-| Confirmar un pedido en línea | cliente | F-04 |
-| Registrar ventas del mostrador y pedidos de WhatsApp, y cancelarlos | operador | F-02, F-03, F-05 |
+| Pagar un pedido (pago simulado) | cliente | F-04, RF-08 · lección 38 |
+| Cancelar un pedido | operador | F-05 · lección 38 |
 | Corregir las existencias | operador | F-06 |
 | Ver los pedidos completados y cancelados por motivo | administrador | F-07, HU-10 (CA-1 y CA-2) |
 
 ## Dónde se revisa
 
 1. **La entrada** (`SeguridadConfig`): qué rutas son públicas. Todo lo demás pide un token.
-2. **Cada puerta** (`@SoloAdministrador` o `@SoloCliente` sobre el método): qué rol puede entrar. Necesita `@EnableMethodSecurity`.
+2. **Cada puerta** (`@SoloAdministrador`, `@SoloCliente`, `@SoloOperador` o `@ClienteUOperador` sobre el método): qué rol puede entrar. Necesita `@EnableMethodSecurity`.
 
 Esconder un botón en el frontend no es un permiso: la API revisa siempre (RNF-02).
 

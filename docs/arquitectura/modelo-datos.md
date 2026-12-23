@@ -30,7 +30,7 @@ erDiagram
   PEDIDO {
     bigint id PK
     varchar canal "web, whatsapp, mostrador"
-    varchar estado "RF-06, RF-08, RF-11"
+    varchar estado "ver estados-pedido.md"
     varchar motivo_cancelacion "RF-11"
     timestamptz creado_en "RF-15"
     bigint usuario_id FK

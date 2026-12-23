@@ -85,6 +85,16 @@ class PermisosTest {
         else assertThat(codigo).isEqualTo(p.quien().equals("sin sesión") ? 401 : 403);
     }
 
+    // Lección 37: el guardia revisa el rol antes de leer el cuerpo. Antes, un cuerpo inválido respondía 400 a quien no tenía permiso
+    @Test
+    void unCuerpoInvalidoNoAdelantaAlGuardia() throws Exception {
+        for (String[] caso : new String[][] {{"POST", "/api/catalogo/productos", "cliente"}, {"POST", "/api/pedidos", "operador"}}) {
+            var pedido = request(HttpMethod.valueOf(caso[0]), caso[1]).contentType(MediaType.APPLICATION_JSON).content("{}")
+                    .header("Authorization", "Bearer " + token(caso[2]));
+            assertThat(mvc.perform(pedido).andReturn().getResponse().getStatus()).as(caso[1] + " · " + caso[2]).isEqualTo(403);
+        }
+    }
+
     // Una puerta nueva sin guardia: cualquier operación de NexoShop debe estar en la matriz, y al revés
     @Test
     void cadaOperacionDeLaApiEstaEnLaMatriz() throws Exception {

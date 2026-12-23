@@ -71,6 +71,17 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario, carrito, 
 - Se llama `subtotal`: descuentos, impuestos y dónde se redondea esperan a P8. No los inventes: pregunta
 - Los enteros del JSON no aceptan decimales (`accept-float-as-int=false`); 409 con un aviso por producto
 
+## Pedidos (lección 37)
+- Confirmar es todo o nada: una transacción (`@Transactional` en el servicio) que aparta con `Inventario.apartar`; si un
+  producto no alcanza, se lanza una excepción y se devuelve lo apartado. Nunca guardar el pedido antes de apartar
+- Apartar varios productos en orden de `producto_id` (`TreeMap`): en el orden del carrito, dos pedidos se bloquean (deadlock)
+- El canal lo dicen la ruta y el rol (`/api/pedidos` cliente, `/whatsapp` y `/mostrador` operador), nunca el cuerpo
+- La línea copia el precio de ese momento (`precio_unitario`); el nombre se consulta al catálogo
+- El estado cambia solo por pasos de `EstadoPedido` (`docs/arquitectura/estados-pedido.md`). Nunca un endpoint que
+  acepte cualquier estado. P10, P12 y P13 siguen abiertas: no inventar transiciones
+- Datos propios: un cliente ve solo sus pedidos; el de otro responde 404. La matriz de permisos no lo cubre: probarlo aparte
+- El rol se revisa antes de leer el cuerpo (`GuardiaAntesDeLeer`): sin eso, un cuerpo inválido respondía 400 a quien no tenía permiso
+
 ## Decisiones de arquitectura
 - Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)
 - Antes de proponer un cambio de arquitectura, lee la ADR que corresponde
