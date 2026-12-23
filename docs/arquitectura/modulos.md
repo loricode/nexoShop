@@ -13,7 +13,8 @@
 | **inventario** | Cuántas unidades hay y quién las cambia | `existencia` (producto_id, unidades) | No sabe de pedidos ni de canales | RF-07, RF-11, RF-13, RNF-05 |
 | **usuarios** | Las cuentas, los roles y la seguridad de la API | `usuario` | No sabe qué se vende | RF-16, RF-17, RNF-02 |
 | **carrito** | El cálculo del carrito: precio de hoy, unidades y subtotal | Ninguno: el carrito lo guarda el navegador | No aparta unidades ni decide precios | RF-03, RF-04, RF-05 |
-| **pedidos** | Los pedidos de los tres canales y su estado | `pedido`, `linea_pedido` | No cambia unidades: se las pide al inventario | RF-06, RF-07, RF-09, RF-10, RF-11 |
+| **pedidos** | Los pedidos de los tres canales y su estado | `pedido`, `linea_pedido` | No cambia unidades: se las pide al inventario | RF-06, RF-07, RF-09, RF-10, RF-11, RF-12 |
+| **pagos** | Cobrar una sola vez por intento (idempotencia) | `pago` (sin el número de tarjeta) | No sabe de estados ni de unidades | RF-08 |
 
 Regla para decidir: **cada dato tiene un solo dueño**, y solo el dueño lo cambia. Las existencias se mueven
 del catálogo al inventario porque las cambian tres canales y las correcciones de bodega (migración `V2__mover_existencias_a_inventario.sql`).
@@ -25,6 +26,7 @@ del catálogo al inventario porque las cambian tres canales y las correcciones d
 | catalogo | `CatalogoServicio` | `buscar(texto)` → `ProductoEncontrado(id, nombre, disponible)`, `enVenta(ids)` → `ProductoEnVenta(id, nombre, precio)` |
 | usuarios | `@SoloAdministrador`, `@SoloCliente`, `@SoloOperador`, `@ClienteUOperador`, `Usuarios` | El guardia de una operación: solo ese rol ([permisos](../seguridad/permisos.md)); `id(usuario)`: de quién es el token |
 | inventario | `Inventario` | `disponible(productoId)`, `hayUnidades(productoId, cantidad)`, `unidades(productos)`, `apartar(productoId, cantidad)`, `liberar(productoId, cantidad)` |
+| pagos | `Pagos` | `anterior(pedidoId, clave)` → el resultado si esa clave ya se usó; `cobrar(pedidoId, monto, tarjeta, clave)` |
 | pedidos | (ninguna todavía) | Nadie usa pedidos desde otro módulo. Los reportes (HU-09) los conocerán por eventos |
 
 La puerta responde lo necesario (sí o no) y **no entrega entidades** ni repositorios.
@@ -42,9 +44,10 @@ flowchart LR
   carrito -->|enVenta| catalogo
   carrito -->|unidades| inventario
   carrito -->|SoloCliente| usuarios
-  pedidos -->|apartar · unidades| inventario
+  pedidos -->|apartar · unidades · liberar| inventario
   pedidos -->|enVenta| catalogo
   pedidos -->|id · SoloCliente · SoloOperador| usuarios
+  pedidos -->|anterior · cobrar| pagos
 ```
 
 Generado también por Spring Modulith (`Documenter`, en `ModularidadTest`): `target/spring-modulith-docs/components.puml`.

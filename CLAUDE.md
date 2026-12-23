@@ -1,6 +1,6 @@
 # NexoShop
 
-Tienda virtual empresarial · monolito modular (catálogo, inventario, carrito, pedidos y usuarios; pagos todavía no existe).
+Tienda virtual empresarial · monolito modular (catálogo, inventario, carrito, pedidos, pagos y usuarios; el pago es simulado).
 
 ## Stack
 - Backend: Java 21 + Spring Boot, en `backend/`
@@ -82,6 +82,16 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario, carrito, 
 - Datos propios: un cliente ve solo sus pedidos; el de otro responde 404. La matriz de permisos no lo cubre: probarlo aparte
 - El rol se revisa antes de leer el cuerpo (`GuardiaAntesDeLeer`): sin eso, un cuerpo inválido respondía 400 a quien no tenía permiso
 
+## Pagos y cancelaciones (lección 38)
+- Pagar, cancelar y vencer cambian el estado con la fila bloqueada (`PedidoRepositorio.paraCambiar`): nunca `findById`,
+  comparar y guardar. Así un pedido no queda pagado y cancelado, y las unidades se liberan una sola vez (RF-12)
+- Cancelar: solo el operador, con motivo (`@NotBlank` "Indica el motivo"). Ya cancelado → 409; pagado → 409 (P12)
+- Pagar: solo el cliente dueño del pedido, con `Idempotency-Key`. La misma clave no cobra otra vez y responde lo mismo.
+  El resultado lo decide la terminal (`PasarelaSimulada`), nunca el cuerpo. Rechazado → 402 y el pedido sigue pendiente (P5)
+- El número de tarjeta nunca se guarda ni se registra: solo los 4 últimos en el registro (`toString` oculto, como la contraseña)
+- P4: un pedido en línea sin pagar se cancela a los 30 min (`nexoshop.pedidos.apartado-en-linea`). WhatsApp no vence: P14
+- Una respuesta del negocio puede abrir otra pregunta (P4 → P14): anótala en `requisitos.md`, no la resuelvas tú
+
 ## Decisiones de arquitectura
 - Las decisiones vigentes están en `docs/adr/` (índice: @docs/adr/README.md)
 - Antes de proponer un cambio de arquitectura, lee la ADR que corresponde
@@ -91,7 +101,8 @@ Tienda virtual empresarial · monolito modular (catálogo, inventario, carrito, 
 ## Reglas
 - Nunca editar una migración de Flyway ya aplicada: crear una nueva
 - Tablas nuevas: seguir `docs/arquitectura/modelo-datos.md`; dinero en `NUMERIC(12,2)` (nunca `FLOAT`); las reglas del
-  negocio también como restricción (`NOT NULL`, `CHECK`, llaves foráneas sin `ON DELETE CASCADE`); probar la migración
+  negocio también como restricción (`NOT NULL`, `CHECK`, llaves foráneas sin `ON DELETE CASCADE`); un `CHECK` deja pasar
+  `NULL` (solo rechaza lo que da false): si el dato es obligatorio, `IS NOT NULL` en la regla (V9); probar la migración
   contra la base de desarrollo con datos, no solo en las pruebas
 - Concurrencia (`docs/base-de-datos.md`): una operación del negocio, una transacción; nunca leer, comparar y guardar:
   revisar y cambiar en un solo `UPDATE` condicional y mirar las filas cambiadas, o leer con `SELECT … FOR UPDATE`;

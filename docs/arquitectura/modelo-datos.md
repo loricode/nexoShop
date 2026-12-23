@@ -3,6 +3,7 @@
 > **Estado:** propuesta 0.1 (lección 29). Sale de los requisitos (`docs/producto/requisitos.md`) y respeta las ADR 0001 y
 > 0002. Tablas creadas: `producto` y `existencia` (V1, V2); `usuario`, `pedido`, `linea_pedido`, `correccion_existencia`
 > y `producto.precio` (V3 a V6, lección 30). `categoria` y `producto.categoria_id` (V7, lección 32, P9 respondida); `precio` es opcional hasta P8.
+> `pago` (V8, lección 38). V9 cierra un hueco de V4: un cancelado con motivo `NULL` pasaba el `CHECK`.
 
 ```mermaid
 erDiagram
@@ -11,6 +12,7 @@ erDiagram
   PEDIDO ||--|{ LINEA_PEDIDO : "contiene"
   PRODUCTO ||--o{ LINEA_PEDIDO : "aparece en"
   USUARIO |o--o{ PEDIDO : "registra"
+  PEDIDO ||--o{ PAGO : "se intenta pagar con"
   PRODUCTO ||--o{ CORRECCION_EXISTENCIA : "se corrige con"
   USUARIO ||--o{ CORRECCION_EXISTENCIA : "hace"
   PRODUCTO {
@@ -41,6 +43,14 @@ erDiagram
     int cantidad "1 o mas, RF-05"
     numeric precio_unitario "el de ese dia"
   }
+  PAGO {
+    bigint id PK
+    bigint pedido_id FK
+    varchar clave UK "Idempotency-Key"
+    varchar resultado "aprobado, rechazado"
+    numeric monto
+    timestamptz creado_en
+  }
   USUARIO {
     bigint id PK
     varchar usuario UK
@@ -68,6 +78,7 @@ erDiagram
 | `LINEA_PEDIDO` | Un pedido tiene varios productos y un producto está en varios pedidos (N:M) | pedidos |
 | `USUARIO` | RF-16, RF-17, RNF-02 | (módulo 8, seguridad) |
 | `CORRECCION_EXISTENCIA` | RF-13, RF-14 | inventario |
+| `PAGO` | RF-08, P5 · un intento por clave de idempotencia; un solo aprobado por pedido (índice único parcial) | pagos |
 | `CATEGORIA` | RF-19 (P9 respondida) | catalogo |
 
 ## Relaciones
@@ -99,7 +110,7 @@ erDiagram
 |---|---|
 | Cupón, reseña | Ningún requisito las pide |
 | Envío | El PRD deja las empresas de envío fuera de la primera versión |
-| Pago | Pago simulado: basta el estado del pedido (RF-08). Falta P5 |
+| Número de tarjeta | Nunca se guarda ni se registra: la terminal de práctica decide con él y lo olvida |
 | Cliente con dirección | RF-16 pide iniciar sesión; no hay requisito de direcciones |
 
 ## Preguntas nuevas

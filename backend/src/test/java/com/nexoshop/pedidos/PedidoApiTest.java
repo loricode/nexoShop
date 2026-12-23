@@ -59,6 +59,7 @@ class PedidoApiTest {
     // Otras pruebas borran productos: sin esto, las líneas de pedido se lo impedirían (llave foránea sin CASCADE)
     @AfterEach
     void limpiar() {
+        jdbc.update("DELETE FROM pago");
         jdbc.update("DELETE FROM linea_pedido");
         jdbc.update("DELETE FROM pedido");
         jdbc.update("DELETE FROM usuario WHERE usuario IN ('ana', 'carla', 'beto')");

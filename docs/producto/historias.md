@@ -15,7 +15,7 @@ Cada criterio (CA) usa *Dado / Cuando / Entonces*. Las cantidades y los mensajes
 | HU-01 | F-01 | Consultar la disponibilidad | Por conversar · P3 |
 | HU-02 | F-04 | Agregar productos al carrito | Por conversar · P3 |
 | HU-03 | F-04 | Confirmar un pedido en línea | Por conversar · P3, P4 |
-| HU-04 | F-04 | Pagar con el pago simulado | **No está lista** · P3, P5 |
+| HU-04 | F-04 | Pagar con el pago simulado | Lista (P5 respondida, lección 38) · P3 |
 | HU-05 | F-02 | Registrar una venta del mostrador | Por conversar · P2 |
 | HU-06 | F-03 | Confirmar un pedido de WhatsApp | Por conversar · P4 |
 | HU-07 | F-05 | Cancelar un pedido | Por conversar |
@@ -79,11 +79,14 @@ El pedido confirmado queda pendiente de pago (propuesta). Falta definir cuánto 
 
 **Como** cliente, **quiero** pagar mi pedido **para** completar la compra.
 
-**No está lista:** no sabemos qué pasa con el pedido y las unidades si el pago se rechaza (P5).
-No inventamos la regla: primero preguntamos.
+P5 respondida (dueña, 2026-12-23): si el pago se rechaza, el pedido sigue pendiente y las unidades, apartadas.
 
 - **CA-1 · Dado** que mi pedido está pendiente de pago, **cuando** el pago simulado se aprueba,
   **entonces** el pedido queda pagado.
+- **CA-2 · Dado** que mi pedido está pendiente de pago, **cuando** el pago simulado se rechaza,
+  **entonces** veo "El pago fue rechazado", el pedido sigue pendiente y puedo intentar con otra tarjeta.
+- **CA-3 · Dado** que pagué mi pedido, **cuando** el mismo pago llega otra vez (doble clic o reintento),
+  **entonces** se cobra una sola vez y veo el pedido pagado.
 
 ### HU-05 · Registrar una venta del mostrador
 
@@ -169,8 +172,8 @@ P1 a P4 vienen del PRD. **P5 es nueva**: agrégala también al PRD.
 | P1 | ¿Por qué no coincidió el conteo en 4 casos? | HU-08 | Bodega (por confirmar) |
 | P2 | ¿Cómo se registrarán las ventas del mostrador si falla internet? | HU-05 | Dueña (por confirmar) |
 | P3 | ¿Qué necesitan los clientes antes de comprar? | HU-01 a HU-04 | Dueña (por confirmar) |
-| P4 | ¿Cuánto tiempo deben permanecer apartadas las unidades? | HU-03, HU-06 | Vendedora (por confirmar) |
-| P5 | ¿Qué pasa con el pedido y las unidades si el pago se rechaza? | HU-04 | Dueña (por confirmar) |
+| P4 | ¿Cuánto tiempo deben permanecer apartadas las unidades? | HU-03, HU-06 | **Respondida** (vendedora, 2026-12-23): en línea, 30 minutos; WhatsApp, la vendedora cancela a mano (P14) |
+| P5 | ¿Qué pasa con el pedido y las unidades si el pago se rechaza? | HU-04 | **Respondida** (dueña, 2026-12-23): sigue pendiente, con sus unidades apartadas |
 | P11 | ¿Solo la dueña cambia el catálogo, o también los operadores? (P6 a P10 están en otros documentos) | HU-10 | Dueña (por confirmar) |
 
 ## Historial
@@ -178,3 +181,4 @@ P1 a P4 vienen del PRD. **P5 es nueva**: agrégala también al PRD.
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 2026-11-30 | Primera propuesta para conversar |
+| 0.2 | 2026-12-23 | HU-04 lista: P4 y P5 respondidas (lección 38) |

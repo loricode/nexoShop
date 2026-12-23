@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Set;
 
 // La orden de trabajo: cada estado dice a cuáles puede pasar. Lo que no está aquí, no se puede
-// (docs/arquitectura/estados-pedido.md). "completado" espera P10; cancelar un pedido pagado, P12.
+// (docs/arquitectura/estados-pedido.md). "completado" espera P10. Pagado no se cancela (P12, respondida en la lección 38).
 enum EstadoPedido {
     PENDIENTE_PAGO("pendiente_pago"),   // RF-06: confirmado, con sus unidades apartadas
     PAGADO("pagado"),                   // RF-08

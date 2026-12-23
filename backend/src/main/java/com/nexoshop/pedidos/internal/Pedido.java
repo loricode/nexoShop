@@ -12,7 +12,8 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-// La tabla es de la lección 30 (V4). Sin setEstado: el estado solo cambia por los pasos de EstadoPedido (lección 38).
+// La tabla es de la lección 30 (V4). Sin setEstado: el estado solo cambia por las acciones pagar y cancelar,
+// y cada una revisa los pasos de EstadoPedido. Quien las llama tiene la fila bloqueada (PedidoRepositorio.paraCambiar).
 @Entity
 class Pedido {
 
@@ -56,4 +57,22 @@ class Pedido {
     Instant getCreadoEn() { return creadoEn; }
     Long getUsuarioId() { return usuarioId; }
     List<LineaPedido> getLineas() { return List.copyOf(lineas); }
+    String getMotivoCancelacion() { return motivoCancelacion; }
+
+    // RF-08
+    void pagar() {
+        pasarA(EstadoPedido.PAGADO);
+    }
+
+    // RF-11: siempre con motivo. Liberar las unidades es del servicio, una sola vez (RF-12)
+    void cancelar(String motivo) {
+        pasarA(EstadoPedido.CANCELADO);
+        this.motivoCancelacion = motivo.strip();
+    }
+
+    private void pasarA(EstadoPedido nuevo) {
+        if (!estado.puedePasarA(nuevo))
+            throw new IllegalStateException("Paso no permitido: " + estado.valor + " -> " + nuevo.valor);
+        this.estado = nuevo;
+    }
 }

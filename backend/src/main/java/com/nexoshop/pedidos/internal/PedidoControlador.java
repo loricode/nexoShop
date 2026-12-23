@@ -14,6 +14,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.net.URI;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -21,12 +22,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 // Tres puertas para confirmar, una por canal: el canal lo dicen la ruta y el rol, nunca el cuerpo.
-// No hay "cambiar estado": pagar y cancelar serán acciones con sus reglas (lección 38).
-@Tag(name = "Pedidos", description = "RF-06, RF-07, RF-09, RF-10: confirmar aparta las unidades, todo o nada")
+// No hay "cambiar estado": pagar y cancelar son acciones, cada una con sus reglas (lección 38).
+@Tag(name = "Pedidos", description = "RF-06 a RF-12: confirmar aparta las unidades, todo o nada; pagar; cancelar con motivo")
 @RestController
 @RequestMapping("/api/pedidos")
 class PedidoControlador {
@@ -70,6 +73,41 @@ class PedidoControlador {
     PedidoRespuesta ver(@PathVariable long id, Authentication quien) {
         boolean esOperador = quien.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_operador"));
         return servicio.ver(id, quien.getName(), esOperador);
+    }
+
+    @Operation(summary = "Cancelar un pedido", description = "Con motivo. Libera sus unidades apartadas una sola vez (RF-11, RF-12)")
+    @ApiResponse(responseCode = "200", description = "Cancelado: el motivo quedó guardado y las unidades, libres")
+    @ApiResponse(responseCode = "400", description = "Sin motivo: \"Indica el motivo\"", content = @Content(
+            mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "No existe", content = @Content(
+            mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "Ya estaba cancelado, o está pagado (P12)", content = @Content(
+            mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @SoloOperador
+    @PostMapping("/{id}/cancelacion")
+    PedidoRespuesta cancelar(@PathVariable long id, @Valid @RequestBody CancelacionSolicitud cancelacion) {
+        return servicio.cancelar(id, cancelacion.motivo());
+    }
+
+    @Operation(summary = "Pagar un pedido (pago simulado)", description = "La cabecera Idempotency-Key identifica el intento: "
+            + "si se repite, responde lo mismo y no cobra otra vez")
+    @ApiResponse(responseCode = "200", description = "Pago aprobado: el pedido queda pagado")
+    @ApiResponse(responseCode = "400", description = "Sin Idempotency-Key, o la tarjeta no es de prueba", content = @Content(
+            mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "402", description = "Pago rechazado: el pedido sigue pendiente (P5)", content = @Content(
+            mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "No existe, o es de otra persona", content = @Content(
+            mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "Ya está pagado o cancelado, o la clave se usó con otro pedido",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @SoloCliente
+    @PostMapping("/{id}/pago")
+    PedidoRespuesta pagar(@PathVariable long id, @RequestHeader(name = "Idempotency-Key", required = false) String clave,
+                          @Valid @RequestBody PagoSolicitud pago, Authentication quien) {
+        if (clave == null || clave.isBlank() || clave.length() < 8 || clave.length() > 100)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Envía la cabecera Idempotency-Key: un valor nuevo por cada intento de pago, de 8 a 100 caracteres");
+        return servicio.pagar(id, quien.getName(), pago.tarjeta(), clave);
     }
 
     private static ResponseEntity<PedidoRespuesta> creado(PedidoRespuesta pedido) {

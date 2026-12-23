@@ -36,6 +36,8 @@
 | Registrar un pedido de WhatsApp | `POST /api/pedidos/whatsapp` | ❌ | ❌ | ✅ | ❌ |
 | Registrar una venta del mostrador | `POST /api/pedidos/mostrador` | ❌ | ❌ | ✅ | ❌ |
 | Ver un pedido | `GET /api/pedidos/{id}` | ❌ | ✅ | ✅ | ❌ |
+| Pagar un pedido (pago simulado) | `POST /api/pedidos/{id}/pago` | ❌ | ✅ | ❌ | ❌ |
+| Cancelar un pedido | `POST /api/pedidos/{id}/cancelacion` | ❌ | ❌ | ✅ | ❌ |
 | Cambiar el rol de una cuenta | `PUT /api/usuarios/{id}/rol` | ❌ | ❌ | ❌ | ✅ |
 
 ❌ sin sesión responde **401** (no sé quién eres); ❌ con sesión, **403** "No tienes permiso" (sé quién eres, pero no puedes).
@@ -45,15 +47,15 @@ El carrito y el pedido en línea son del cliente: comprar en línea es F-04 y HU
 consulta el catálogo. WhatsApp y el mostrador son del operador (F-02, F-03). El canal sale de la ruta, nunca del cuerpo.
 
 **Datos propios:** la matriz dice qué rol entra; no basta. Un cliente ve **solo sus** pedidos: el de otra persona responde
-**404**, como si no existiera, para no confirmar que existe. El operador ve todos. Lo prueba `PedidoApiTest`, no `PermisosTest`.
+**404**, como si no existiera, para no confirmar que existe. El operador ve todos. Lo mismo al pagar: un cliente paga solo sus pedidos. Lo prueban `PedidoApiTest` y
+`PagoCancelacionApiTest`, no `PermisosTest`.
+Cancelar es de la vendedora (HU-07): el cliente no cancela desde la API; si lo necesita, se pregunta.
 La administradora no registra ni ve pedidos sueltos: su operación es el informe (F-07). Si lo necesita, se pregunta.
 
 ## Operaciones que vienen (todavía sin construir ni probar)
 
 | Operación | Quién | De dónde sale |
 |---|---|---|
-| Pagar un pedido (pago simulado) | cliente | F-04, RF-08 · lección 38 |
-| Cancelar un pedido | operador | F-05 · lección 38 |
 | Corregir las existencias | operador | F-06 |
 | Ver los pedidos completados y cancelados por motivo | administrador | F-07, HU-10 (CA-1 y CA-2) |
 

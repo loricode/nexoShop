@@ -22,7 +22,7 @@ Los criterios tienen los ejemplos; los requisitos reúnen las reglas.
 | RF-05 | Rechazar cantidades menores que 1 o con decimales, sin cambiar el carrito, y avisar | HU-02: CA-5 (reto de la lección 13) y su solución |
 | RF-06 | Confirmar un pedido en línea, dejarlo pendiente de pago (estado propuesto) y apartar sus unidades | HU-03: CA-1 |
 | RF-07 | Rechazar cualquier venta o pedido que supere las unidades disponibles, sin cambiar las existencias, y avisar | HU-03: CA-2, CA-3 · HU-05: CA-2, CA-3 · HU-06: CA-2, CA-3 |
-| RF-08 | Marcar un pedido como pagado cuando se aprueba el pago simulado. El pago rechazado está pendiente de definir (P5) | HU-04: CA-1 |
+| RF-08 | Marcar un pedido como pagado cuando se aprueba el pago simulado, una sola vez por intento. Si se rechaza, el pedido sigue pendiente de pago (P5) | HU-04: CA-1, CA-2, CA-3 |
 | RF-09 | Registrar una venta del mostrador y descontar sus unidades al confirmarla | HU-05: CA-1, CA-2 |
 | RF-10 | Confirmar un pedido de WhatsApp y apartar sus unidades | HU-06: CA-1 |
 | RF-11 | Cancelar un pedido solo si se indica el motivo, guardar el motivo y liberar sus unidades apartadas | HU-07: CA-1, CA-2 |
@@ -111,15 +111,16 @@ Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**:
 | P1 | ¿Por qué no coincidió el conteo en 4 casos? | RF-13, RF-14 | Bodega (por confirmar) |
 | P2 | ¿Cómo se registrarán las ventas del mostrador si falla internet? | RF-09, RNF-03 | Dueña (por confirmar) |
 | P3 | ¿Qué necesitan los clientes antes de comprar? | RF-01 a RF-08, RNF-01 | Dueña (por confirmar) |
-| P4 | ¿Cuánto tiempo deben permanecer apartadas las unidades? | RF-06, RF-10 | Vendedora (por confirmar) |
-| P5 | ¿Qué pasa con el pedido y las unidades si el pago se rechaza? | RF-08 | Dueña (por confirmar) |
+| P4 | ¿Cuánto tiempo deben permanecer apartadas las unidades? | RF-06, RF-10 | **Respondida** (vendedora, 2026-12-23): un pedido en línea sin pagar se cancela a los 30 minutos y libera sus unidades. WhatsApp no vence solo: lo cancela la vendedora (P14) |
+| P5 | ¿Qué pasa con el pedido y las unidades si el pago se rechaza? | RF-08 | **Respondida** (dueña, 2026-12-23): sigue pendiente de pago, con sus unidades apartadas, y se puede intentar otra vez |
 | P6 | ¿En qué horario debe funcionar NexoShop y cuánto tiempo puede estar fuera de servicio? | RNF-03 | Dueña (por confirmar) |
 | P7 | ¿Cuántos datos se podrían perder y en cuánto tiempo se deben recuperar? | RNF-06 | Dueña (por confirmar) |
 | P8 | ¿Quién fija los precios, cuándo cambian y si incluyen impuestos? | HU-04 · modelo de datos | Dueña (por confirmar) |
 | P9 | ¿Cómo agrupan los productos (categorías, marcas)? ¿Se navega por grupo? | RF-19 · modelo de datos | **Respondida** (dueña, 2026-12-12): por categoría (Café, Panela, Ropa…), cada producto en una sola, sin marcas ni subcategorías; en la tienda se quiere ver los productos de una categoría |
 | P10 | ¿Cuándo un pedido de WhatsApp está "completado"? | RF-15 | Vendedora (por confirmar) |
-| P12 | ¿Se puede cancelar un pedido ya pagado? ¿Qué pasa con el dinero y con las unidades? | RF-08, RF-11 | Dueña (por confirmar) |
+| P12 | ¿Se puede cancelar un pedido ya pagado? ¿Qué pasa con el dinero y con las unidades? | RF-08, RF-11 | **Respondida** (dueña, 2026-12-23): no en NexoShop por ahora; la devolución la hace ella aparte |
 | P13 | ¿Una venta del mostrador queda pagada al registrarla? (propuesta de la lección 37) | RF-09 | Dueña (por confirmar) |
+| P14 | ¿Cómo y cuándo paga un cliente de WhatsApp? ¿Su pedido debe vencer? (sale de la respuesta a P4) | RF-08, RF-10 | Vendedora (por confirmar) |
 
 ## Historial
 
@@ -128,3 +129,4 @@ Las preguntas P1 a P5 vienen del PRD y de las historias. **P6 y P7 son nuevas**:
 | 0.1 | 2026-11-30 | Primera propuesta para revisar |
 | 0.2 | 2026-12-12 | P9 respondida: RF-19 (categorías) |
 | 0.3 | 2026-12-22 | P12 y P13, de la máquina de estados del pedido (lección 37) |
+| 0.4 | 2026-12-23 | P4, P5 y P12 respondidas; P14 nueva; RF-08 completo (lección 38) |

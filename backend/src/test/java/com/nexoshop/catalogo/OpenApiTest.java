@@ -51,7 +51,7 @@ class OpenApiTest {
     void cadaOperacionTieneSuRespuestaExitosa() throws Exception {
         String carta = mvc.perform(get("/v3/api-docs")).andReturn().getResponse().getContentAsString();
         List<Map<String, Object>> operaciones = JsonPath.read(carta, "$.paths.*.*");
-        assertThat(operaciones).hasSize(18).allSatisfy(op -> assertThat(((Map<?, ?>) op.get("responses")).keySet())
+        assertThat(operaciones).hasSize(20).allSatisfy(op -> assertThat(((Map<?, ?>) op.get("responses")).keySet())
                 .as(String.valueOf(op.get("summary")))
                 .anySatisfy(codigo -> assertThat(codigo.toString()).startsWith("2")));
     }

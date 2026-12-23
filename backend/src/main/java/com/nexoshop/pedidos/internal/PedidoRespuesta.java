@@ -6,7 +6,8 @@ import java.util.List;
 import java.util.Map;
 
 // El pedido con el precio de ese día en cada línea. "subtotal": impuestos y descuentos esperan a P8 (lección 36)
-record PedidoRespuesta(Long id, String canal, String estado, Instant creadoEn, List<Linea> productos, BigDecimal subtotal) {
+record PedidoRespuesta(Long id, String canal, String estado, String motivoCancelacion, Instant creadoEn, List<Linea> productos,
+                       BigDecimal subtotal) {
 
     record Linea(Long productoId, String nombre, int cantidad, BigDecimal precioUnitario, BigDecimal subtotal) {
     }
@@ -18,6 +19,7 @@ record PedidoRespuesta(Long id, String canal, String estado, Instant creadoEn, L
                         l.getPrecioUnitario(), l.subtotal()))
                 .toList();
         var subtotal = lineas.stream().map(Linea::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
-        return new PedidoRespuesta(p.getId(), p.getCanal().valor, p.getEstado().valor, p.getCreadoEn(), lineas, subtotal);
+        return new PedidoRespuesta(p.getId(), p.getCanal().valor, p.getEstado().valor, p.getMotivoCancelacion(),
+                p.getCreadoEn(), lineas, subtotal);
     }
 }
